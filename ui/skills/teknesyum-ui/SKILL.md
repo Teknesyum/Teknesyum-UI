@@ -111,10 +111,10 @@ popups too. `scan.js` checks icons as `okunurluk/simge-taban`; `uc` adds the 256
 
 The version text in a title bar is a button, never plain text: accessible name `update.check`,
 quiet grey (`--tk-text-muted`, the only grey), smallest type step, borderless; hover and focus turn
-`--tk-renk-1`. One click checks for an update: if current, a bottom-right auto-closing toast
-`update.current (vX.Y.Z)`; if new, it downloads, installs and restarts without asking, through
+`--tk-renk-1`. One click checks for an update: the check shows `update.checking` in a top-left pill under the title bar (theme panel fill, 240 ms fade, no underline on hover); if current, the same pill turns green with
+`update.current (vX.Y.Z)` and closes itself; if new, it downloads, installs and restarts without asking, through
 the update panel. The user setting `onayIste` (`update.confirmSetting`, default off) asks first:
-the panel then shows two buttons only, `Güncelle` (primary) and `Sonra`, with the notes. A failed check shows a one-line bottom-right toast
+the panel then shows two buttons only, `Güncelle` (primary) and `Sonra`, with the notes. A failed check shows a one-line red pill in the same place
 with the reason. Templates: `durum` (`VersionButton`, `mountVersionButton`, `SurumDugmesi`);
 `scan.js` checks this as `guncelleme/surum-tetik`. The version sits right after the app name,
 in the title bar's `version` slot (React) / `Surum` (Avalonia), never in `language`/`Ek`.

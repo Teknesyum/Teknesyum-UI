@@ -1,0 +1,116 @@
+/* teknesyum-ui template desenler/desenler.css */
+.tk-akis-ayrac {
+  color: var(--tk-text-label);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tk-sekme-sorun {
+  color: color-mix(in srgb, var(--tk-danger) 50%, var(--tk-warning));
+}
+
+.tk-sekme-sorun-sayac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tk-icon-2);
+  margin-left: var(--tk-sp-1);
+  padding: 0 var(--tk-sp-1);
+  border: var(--tk-border-w) solid color-mix(in srgb, var(--tk-danger) 50%, var(--tk-warning));
+  border-radius: var(--tk-r-chip);
+  background: transparent;
+  color: color-mix(in srgb, var(--tk-danger) 50%, var(--tk-warning));
+  font-size: var(--tk-fs-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-sekme-sorun-sayac[hidden] {
+  display: none;
+}
+
+.tk-tablo-kap {
+  overflow: auto;
+}
+
+.tk-tablo-kap table {
+  width: auto;
+}
+
+.tk-tablo-kap th {
+  position: sticky;
+  top: 0;
+  background: var(--tk-panel);
+}
+
+.tk-yardim-satir {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tk-yardim-satir:hover,
+.tk-yardim-satir:focus-visible,
+.tk-yardim-satir:active {
+  overflow: visible;
+  white-space: normal;
+}
+
+.tk-yardim-satir:disabled {
+  cursor: not-allowed;
+  color: var(--tk-disabled);
+}
+
+.tk-uzun-basis {
+  position: relative;
+  overflow: hidden;
+}
+
+.tk-uzun-basis::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tk-renk-1);
+  opacity: 0.35;
+  transform: scaleX(var(--dolum, 0));
+  transform-origin: 0% 50%;
+  pointer-events: none;
+}
+
+.tk-uzun-basis[data-dolu='1'] {
+  color: var(--tk-renk-1);
+}
+
+.tk-hucre {
+  outline: 0 solid transparent;
+  outline-offset: calc(var(--tk-focus-w) * -1);
+}
+
+.tk-hucre[data-uygun='temiz'] {
+  outline: var(--tk-focus-w) solid var(--tk-success);
+}
+
+.tk-hucre[data-uygun='uyari'] {
+  outline: var(--tk-focus-w) solid var(--tk-warning);
+}
+
+.tk-hucre[data-uygun='iki'] {
+  outline: var(--tk-focus-w) solid color-mix(in srgb, var(--tk-danger) 50%, var(--tk-warning));
+}
+
+.tk-hucre[data-uygun='kural'] {
+  outline: var(--tk-focus-w) solid var(--tk-danger);
+}
+
+.tk-hucre[data-kaynak='1'] {
+  outline: var(--tk-focus-w) solid var(--tk-text);
+}
+
+.tk-hucre[data-igne='1'] {
+  outline: var(--tk-border-w) solid var(--tk-renk-1);
+}
+
+.tk-iki-basis[data-onay='1'] {
+  color: var(--tk-warning);
+}

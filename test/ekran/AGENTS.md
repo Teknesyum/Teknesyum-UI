@@ -16,3 +16,6 @@ from `ui/templates/neon.tokens.json` with `ui/scripts/generate.js`.
 - `App.cs` registers an `ITransform` animator; the generated theme animates
   `RenderTransform` and crashes without it.
 - `Testler/HeadlessScalingShim.cs` is copied from DustyBytes for `SetRenderScaling`.
+- The guide and pattern blocks write `bant.png`, `balon.png`, `rehber.png` (templates/rehber) and
+  `onay.png`, `suruklenen.png`, `desenler.png` (templates/desenler); headless timers do not tick,
+  so the long-press fill is driven through `UzunBasisYuvasi.Adim` by reflection.

@@ -148,6 +148,34 @@ function copies() {
   L.ok('the image comment has the same fence in both senders', sablon('react/bildirim.ts').includes('```teknesyum-goruntu image/jpeg') && sablon('ortak/Bildirim.cs').includes('```teknesyum-goruntu image/jpeg'));
   L.ok('the key target stops the build when the key is missing', /<Error Condition=/.test(sablon('ortak/BildirimAnahtar.targets')) && /process\.exit\(1\)|process\.exitCode = 1/.test(sablon('react/bildirim-anahtar.mjs')));
 
+  const REHBER = { react: ['Rehber.tsx', 'rehber.css'], html: ['rehber.js', 'rehber.css'] };
+  for (const kind of Object.keys(REHBER)) {
+    const kok = L.tmp('tkui-rehber-' + kind + '-');
+    const sonuc = scaffold(kok, ['rehber', '--' + kind]);
+    const dizin = path.join(kok, 'teknesyum-ui', 'rehber');
+    L.ok('rehber --' + kind + ' writes the guide files', sonuc.status === 0 && REHBER[kind].every((n) => fs.existsSync(path.join(dizin, n))), sonuc.stderr);
+    const kod = fs.readFileSync(path.join(dizin, REHBER[kind][0]), 'utf8');
+    L.ok('rehber --' + kind + ' listens to right Ctrl and persists the first-run flag', /ControlRight/.test(kod) && /yardimGoruldu/.test(kod));
+  }
+  const desenKok = L.tmp('tkui-desenler-');
+  const desenler = scaffold(desenKok, ['desenler']);
+  const desenDizin = path.join(desenKok, 'teknesyum-ui', 'desenler');
+  L.ok('desenler writes the pattern stylesheet and helpers', desenler.status === 0 && ['desenler.css', 'desenler.ts'].every((n) => fs.existsSync(path.join(desenDizin, n))), desenler.stderr);
+
+  for (const hedef of ['rehber', 'desenler']) {
+    const dosya = hedef === 'rehber' ? 'Rehber.cs' : 'Desenler.cs';
+    for (const kind of ['avalonia', 'wpf']) {
+      const kok = L.tmp('tkui-' + hedef + '-' + kind + '-');
+      const sonuc = scaffold(kok, [hedef, 'Runly', '--' + kind]);
+      const yol = path.join(kok, 'teknesyum-ui', hedef, dosya);
+      L.ok(hedef + ' --' + kind + ' writes ' + dosya, sonuc.status === 0 && fs.existsSync(yol), sonuc.stderr || sonuc.stdout);
+      const kod = fs.existsSync(yol) ? fs.readFileSync(yol, 'utf8') : '';
+      L.ok(hedef + ' --' + kind + ' fills the namespace and writes no raw colour', !kod.includes('{{') && kod.includes('namespace Runly.Kabuk') && !/#[0-9a-fA-F]{6}\b|Color\.Parse|Colors\./.test(kod));
+      const adsizHedef = scaffold(L.tmp('tkui-' + hedef + '-y-'), [hedef, '--' + kind]);
+      L.ok(hedef + ' --' + kind + ' without a namespace is refused', adsizHedef.status !== 0 && /needs the application namespace/.test(adsizHedef.stderr + adsizHedef.stdout));
+    }
+  }
+
   const hesap = fs.readFileSync(path.join(__dirname, '..', 'ui', 'templates', 'temalar', 'ortak', 'TemaHesap.cs'), 'utf8');
   const anahtarlar = [...new Set([...hesap.matchAll(/\["([A-Za-z0-9]+)"\]\s*=/g)].map((m) => m[1]))];
   const varlik = (n) => fs.readFileSync(path.join(__dirname, '..', 'ui', 'skills', 'teknesyum-ui', 'assets', n), 'utf8');

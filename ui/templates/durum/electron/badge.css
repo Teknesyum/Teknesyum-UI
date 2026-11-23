@@ -143,7 +143,7 @@
 .tk-version:hover,
 .tk-version:focus-visible {
   color: var(--tk-renk-1);
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .tk-version:focus-visible {
@@ -163,6 +163,69 @@
 
 .tk-version[aria-busy="true"] {
   cursor: progress;
+}
+
+.tk-version-status {
+  position: fixed;
+  top: calc(var(--tk-titlebar-h-max) + var(--tk-sp-2));
+  left: var(--tk-toast-inset);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tk-sp-2);
+  max-width: min(var(--tk-toast-w), calc(100vw - var(--tk-toast-inset) * 2));
+  padding: var(--tk-sp-2) var(--tk-sp-3);
+  border: var(--tk-border-w) solid var(--tk-border);
+  border-radius: var(--tk-r-chip);
+  background: var(--tk-panel);
+  backdrop-filter: blur(var(--tk-glass-blur));
+  color: var(--tk-text);
+  font-size: var(--tk-fs-1);
+  line-height: var(--tk-lh-body);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(calc(var(--tk-entry-offset) * -1));
+  transition:
+    opacity var(--tk-t-base) var(--tk-e-out),
+    transform var(--tk-t-base) var(--tk-e-emphasized),
+    border-color var(--tk-t-fast) var(--tk-e-out);
+}
+
+.tk-version-status[data-open='1'] {
+  opacity: 1;
+  transform: none;
+}
+
+.tk-version-status::before {
+  content: '';
+  flex: none;
+  width: var(--tk-sp-2);
+  height: var(--tk-sp-2);
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tk-version-status-progress::before {
+  animation: tk-version-pulse var(--tk-loading-loop-min) var(--tk-e-out) infinite;
+}
+
+.tk-version-status[data-tone='busy'] { border-color: var(--tk-border); }
+.tk-version-status[data-tone='success'] { border-color: var(--tk-success); color: var(--tk-success); }
+.tk-version-status[data-tone='danger'] { border-color: var(--tk-danger); color: var(--tk-danger-text); }
+
+@keyframes tk-version-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-version-status {
+    transform: none;
+  }
+  .tk-version-status-progress::before {
+    animation: none;
+  }
 }
 
 @keyframes tk-sync-progress {

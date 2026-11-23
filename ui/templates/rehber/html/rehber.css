@@ -1,0 +1,83 @@
+/* teknesyum-ui template rehber/html/rehber.css */
+.tk-rehber-balon {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tk-sp-1);
+  max-width: var(--tk-toast-w);
+  padding: var(--tk-sp-3);
+  border: var(--tk-border-w) solid var(--tk-border);
+  border-radius: var(--tk-r);
+  background: var(--tk-panel);
+  backdrop-filter: blur(var(--tk-glass-blur));
+  color: var(--tk-text);
+  font-size: var(--tk-fs-1);
+  line-height: var(--tk-lh-body);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--tk-t-fast) var(--tk-e-out);
+}
+
+.tk-rehber-balon[data-open='1'] {
+  opacity: 1;
+}
+
+.tk-rehber-baslik {
+  margin: 0;
+  font-weight: var(--tk-fw-semi);
+}
+
+.tk-rehber-metin,
+.tk-rehber-simdi {
+  margin: 0;
+}
+
+.tk-rehber-simdi {
+  color: var(--tk-success);
+}
+
+.tk-rehber-bant {
+  display: flex;
+  align-items: center;
+  gap: var(--tk-sp-2);
+  padding: var(--tk-sp-2) var(--tk-sp-3);
+  border: calc(var(--tk-border-w) * 2) solid var(--tk-success);
+  border-radius: var(--tk-r);
+  background: transparent;
+  color: var(--tk-success);
+  font-size: var(--tk-fs-1);
+  transition: opacity var(--tk-t-base) var(--tk-e-out);
+}
+
+.tk-rehber-bant[hidden] {
+  display: none;
+}
+
+.tk-rehber-bant[data-kapaniyor='1'] {
+  opacity: 0;
+}
+
+.tk-rehber-yol {
+  outline: var(--tk-focus-w) solid var(--tk-success);
+  outline-offset: var(--tk-focus-offset);
+}
+
+.tk-rehber-akis {
+  display: flex;
+  align-items: center;
+  gap: var(--tk-sp-3);
+  padding: var(--tk-sp-2) var(--tk-sp-3);
+  border: var(--tk-border-w) solid var(--tk-border);
+  border-radius: var(--tk-r);
+  background: var(--tk-panel);
+  color: var(--tk-text);
+  font-size: var(--tk-fs-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-rehber-balon,
+  .tk-rehber-bant {
+    transition: none;
+  }
+}

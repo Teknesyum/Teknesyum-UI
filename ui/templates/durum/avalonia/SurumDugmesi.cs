@@ -33,6 +33,8 @@ namespace {{AD}}.Kabuk
             AvaloniaProperty.Register<SurumDugmesi, string>(nameof(Surum), "");
         public static readonly StyledProperty<string> DenetleMetniProperty =
             AvaloniaProperty.Register<SurumDugmesi, string>(nameof(DenetleMetni), "Güncellemeleri denetle");
+        public static readonly StyledProperty<string> DenetleniyorMetniProperty =
+            AvaloniaProperty.Register<SurumDugmesi, string>(nameof(DenetleniyorMetni), "Güncelleme denetleniyor…");
         public static readonly StyledProperty<string> GuncelMetniProperty =
             AvaloniaProperty.Register<SurumDugmesi, string>(nameof(GuncelMetni), "Güncel sürümdesiniz");
         public static readonly StyledProperty<string> HataMetniProperty =
@@ -40,6 +42,7 @@ namespace {{AD}}.Kabuk
 
         public string Surum { get => GetValue(SurumProperty); set => SetValue(SurumProperty, value); }
         public string DenetleMetni { get => GetValue(DenetleMetniProperty); set => SetValue(DenetleMetniProperty, value); }
+        public string DenetleniyorMetni { get => GetValue(DenetleniyorMetniProperty); set => SetValue(DenetleniyorMetniProperty, value); }
         public string GuncelMetni { get => GetValue(GuncelMetniProperty); set => SetValue(GuncelMetniProperty, value); }
         public string HataMetni { get => GetValue(HataMetniProperty); set => SetValue(HataMetniProperty, value); }
         public bool OnayIste { get; set; }
@@ -50,12 +53,13 @@ namespace {{AD}}.Kabuk
         readonly Popup bildirim = new()
         {
             Placement = PlacementMode.AnchorAndGravity,
-            PlacementAnchor = PopupAnchor.BottomRight,
-            PlacementGravity = PopupGravity.TopLeft,
+            PlacementAnchor = PopupAnchor.TopLeft,
+            PlacementGravity = PopupGravity.BottomRight,
             IsLightDismissEnabled = false
         };
         readonly DispatcherTimer zaman = new();
         bool calisiyor;
+        int nesil;
 
         public SurumDugmesi()
         {
@@ -91,8 +95,6 @@ namespace {{AD}}.Kabuk
                 stil.Setters.Add(new Setter(MinHeightProperty, new DynamicResourceExtension("TargetMin")));
                 stil.Setters.Add(new Setter(MinWidthProperty, new DynamicResourceExtension("TargetMin")));
             }
-            else
-                stil.Setters.Add(new Setter(TextBlock.TextDecorationsProperty, TextDecorations.Underline));
             return stil;
         }
 
@@ -114,19 +116,24 @@ namespace {{AD}}.Kabuk
             if (calisiyor || Denetle is null)
                 return;
             calisiyor = true;
+            Goster(DenetleniyorMetni, "Renk1", false);
             try
             {
                 var s = await Denetle();
                 if (s.Durum == SurumDurumu.Guncel)
-                    Goster(GuncelMetni + " (" + Surum + ")");
+                    Goster(GuncelMetni + " (" + Surum + ")", "Success", true);
                 else if (s.Durum == SurumDurumu.Hata)
-                    Goster(string.IsNullOrWhiteSpace(s.Mesaj) ? HataMetni : HataMetni + ": " + s.Mesaj);
-                else if ((!OnayIste || Sor is null || await Sor(s)) && Kur is not null)
-                    await Kur(s);
+                    Goster(string.IsNullOrWhiteSpace(s.Mesaj) ? HataMetni : HataMetni + ": " + s.Mesaj, "DangerText", true);
+                else
+                {
+                    Kapat();
+                    if ((!OnayIste || Sor is null || await Sor(s)) && Kur is not null)
+                        await Kur(s);
+                }
             }
             catch (Exception e)
             {
-                Goster(HataMetni + ": " + e.Message);
+                Goster(HataMetni + ": " + e.Message, "DangerText", true);
             }
             finally
             {
@@ -134,31 +141,67 @@ namespace {{AD}}.Kabuk
             }
         }
 
-        void Goster(string metin)
+        object? Kaynak(string ad) => Application.Current?.TryFindResource(ad, out var d) == true ? d : null;
+
+        void Goster(string metin, string firca, bool sonra)
         {
-            var app = Application.Current;
-            bildirim.PlacementTarget = TopLevel.GetTopLevel(this);
-            bildirim.HorizontalOffset = app?.TryFindResource("ToastInset", out var h) == true && h is double a ? -a : 0;
-            bildirim.VerticalOffset = app?.TryFindResource("ToastInset", out var v) == true && v is double b ? -b : 0;
-            var kutu = new Border
-            {
-                Width = app?.TryFindResource("ToastWidth", out var w) == true && w is double c ? c : 360,
-                Child = new TextBlock { Text = metin, TextWrapping = TextWrapping.Wrap }
-            };
-            if (app?.TryFindResource("Panel", out var t) == true && t is ControlTheme tema)
-                kutu.Theme = tema;
-            AutomationProperties.SetLiveSetting(kutu, AutomationLiveSetting.Polite);
-            bildirim.Child = kutu;
-            bildirim.IsOpen = true;
-            zaman.Interval = app?.TryFindResource("ToastLife", out var l) == true && l is TimeSpan s ? s : TimeSpan.FromSeconds(6);
+            nesil++;
             zaman.Stop();
+            var ilk = !bildirim.IsOpen;
+            var kutu = bildirim.Child as Border;
+            var yazi = kutu?.Child as TextBlock;
+            if (kutu is null || yazi is null)
+            {
+                yazi = new TextBlock { TextWrapping = TextWrapping.Wrap };
+                kutu = new Border
+                {
+                    MaxWidth = Kaynak("ToastWidth") is double c ? c : 360,
+                    Opacity = 0,
+                    IsHitTestVisible = false,
+                    Child = yazi,
+                    Transitions = new Avalonia.Animation.Transitions
+                    {
+                        new Avalonia.Animation.DoubleTransition { Property = OpacityProperty, Duration = Kaynak("TBase") is TimeSpan d ? d : TimeSpan.FromMilliseconds(240) }
+                    }
+                };
+                if (Kaynak("Panel") is ControlTheme tema)
+                    kutu.Theme = tema;
+                kutu.Padding = new Thickness(12, 8);
+                AutomationProperties.SetLiveSetting(kutu, AutomationLiveSetting.Polite);
+                bildirim.Child = kutu;
+            }
+            yazi.Text = metin;
+            if (Kaynak(firca) is IBrush f)
+                yazi.Foreground = f;
+            var pay = Kaynak("ToastInset") is double a ? a : 24;
+            var baslik = Kaynak("TitleBarHeightMax") is double h ? h : 40;
+            bildirim.PlacementTarget = TopLevel.GetTopLevel(this);
+            bildirim.HorizontalOffset = pay;
+            bildirim.VerticalOffset = pay / 3 + baslik;
+            bildirim.IsOpen = true;
+            if (ilk)
+                Dispatcher.UIThread.Post(() => kutu.Opacity = 1, DispatcherPriority.Background);
+            else
+                kutu.Opacity = 1;
+            if (!sonra)
+                return;
+            zaman.Interval = Kaynak("ToastLife") is TimeSpan l ? l : TimeSpan.FromSeconds(6);
             zaman.Start();
         }
 
         void Kapat()
         {
             zaman.Stop();
-            bildirim.IsOpen = false;
+            if (bildirim.Child is not Border kutu || !bildirim.IsOpen)
+                return;
+            kutu.Opacity = 0;
+            var bu = ++nesil;
+            var sure = Kaynak("TBase") is TimeSpan d ? d : TimeSpan.FromMilliseconds(240);
+            DispatcherTimer.RunOnce(() =>
+            {
+                if (bu == nesil)
+                    bildirim.IsOpen = false;
+            }, sure);
         }
     }
 }

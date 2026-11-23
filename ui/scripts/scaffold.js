@@ -50,6 +50,13 @@ const HELP = [
   '                          Avalonia and WPF need the namespace; the key is embedded at build time from',
   '                          TEKNESYUM_BILDIRIM_KEY and the build stops without it',
   '      --depo <owner/repo> feedback repository (default: the one the shelf book bildirim.md names)',
+  '  rehber                  the in-app guide into teknesyum-ui/rehber: hold right Ctrl for a balloon on the control',
+  '      --react | --html | --avalonia | --wpf  under the cursor, the first-run band, the green path and the guide flow',
+  '                          (default: avalonia when the project has .axaml, else React); Avalonia and WPF need the namespace',
+  '  desenler                workflow patterns into teknesyum-ui/desenler: two-press button, long-press slots,',
+  '                          drag-and-drop eligibility colours, sticky header, one-line help, problem badge',
+  '      --avalonia | --wpf  the same patterns as controls (IkiBasisDugme, UzunBasisYuvasi, SurukleUygunluk, SabitTablo,',
+  '                          SorunRozeti); need the namespace, e.g. desenler Runly --wpf (default: the web files)',
   '  ilerleme                progress bar into teknesyum-ui/ilerleme (React ProgressBar)',
   '      --electron          also main-process work.ts (ranged percent) and fstree.ts (async pooled copy/remove)',
   '      --tauri             also setup.rs (hidden launch)',
@@ -332,15 +339,23 @@ function linkNote(target) {
   return lines.join('\n');
 }
 
-function avaloniaShell(root, target, ns) {
-  if (!ns || !IDENT.test(ns)) throw new Error(target + ' --avalonia needs the application namespace as a C# name, e.g. ' + target + ' Runly');
-  const plan = templateFiles(target + '/avalonia').map((n) => ({
+function avaloniaShell(root, target, ns, kind = 'avalonia') {
+  if (!ns || !IDENT.test(ns)) throw new Error(target + ' --' + kind + ' needs the application namespace as a C# name, e.g. ' + target + ' Runly');
+  const plan = templateFiles(target + '/' + kind).map((n) => ({
     to: path.join(root, 'teknesyum-ui', target, n),
-    text: fill(template(target + '/avalonia/' + n), { AD: ns }),
+    text: fill(template(target + '/' + kind + '/' + n), { AD: ns }),
     crlf: true,
   }));
-  plan.note = linkNote(target);
+  plan.note = kind === 'wpf' ? wpfLinkNote(target) : linkNote(target);
   return plan;
+}
+
+function wpfLinkNote(target) {
+  return [
+    'link into the app .csproj (paths relative to it):',
+    '  <Compile Include="../teknesyum-ui/' + target + '/*.cs" Link="Kabuk/%(Filename)%(Extension)" />',
+    'colours and sizes come from the app Theme.xaml resource keys; no raw colour is written in the file',
+  ].join('\n');
 }
 
 const TEMA_FILES = {
@@ -462,6 +477,22 @@ const TARGETS = {
     return plan;
   },
   bildirim: (root, args, name) => bildirim(root, args, name),
+  rehber: (root, args, name) => {
+    const html = args.includes('--html');
+    const kabuk = args.includes('--wpf') ? 'wpf' : !html && isAvalonia(root, args, 'react') ? 'avalonia' : null;
+    if (kabuk) return avaloniaShell(root, 'rehber', name, kabuk);
+    const names = html ? ['html/rehber.js', 'html/rehber.css'] : ['react/Rehber.tsx', 'react/rehber.css'];
+    const plan = copies(root, 'rehber', names).map((f) => ({ ...f, to: f.to.replace(/[\\/](?:react|html)[\\/]/, path.sep) }));
+    const keep = '\n  ayar is { oku, yaz }; keep yardimGoruldu in it so the band never comes back';
+    plan.note = html
+      ? '  mountRehber({ yardim: [[selector, title, text]], bolum, simdi, calisiyor, ayar }); yol(el, ayar) after each step; ilkBasis and devamBari for the flow' + keep
+      : '  <Rehber yardim={[[selector, title, text]]} bolum={...} simdi={...} ayar={ayar} /> once at the root; yol(el, ayar) after each step; <RehberDevam /> after the first result' + keep;
+    return plan;
+  },
+  desenler: (root, args, name) => {
+    const kabuk = args.includes('--wpf') ? 'wpf' : args.includes('--avalonia') ? 'avalonia' : null;
+    return kabuk ? avaloniaShell(root, 'desenler', name, kabuk) : copies(root, 'desenler', ['desenler.css', 'desenler.ts']);
+  },
   ilerleme: (root, args) => {
     const names = ['react/ProgressBar.tsx', 'react/progressbar.css'];
     if (args.includes('--electron')) names.push('electron/work.ts', 'electron/fstree.ts');
@@ -499,7 +530,7 @@ function emit(root, plan) {
   return lines.join('\n');
 }
 
-const BOOKS = { kur: 'guncelleme-paneli', durum: 'guncelleme-paneli', ustcubuk: 'ui-duzeni', temalar: 'temalar', bildirim: 'bildirim' };
+const BOOKS = { kur: 'guncelleme-paneli', durum: 'guncelleme-paneli', ustcubuk: 'ui-duzeni', temalar: 'temalar', bildirim: 'bildirim', rehber: 'ui-duzeni', desenler: 'ui-duzeni' };
 
 function shelfNote(target) {
   const book = BOOKS[target];

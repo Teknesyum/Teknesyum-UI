@@ -5,6 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.38.0] - 2026-11-23
+
+### Added
+
+- The in-app guide: `scaffold.js rehber --react` or `--html` writes the right Ctrl balloon (title, one-line description and a `Şimdi:` line for the control under the cursor, falling back to the open section), the first-run band outlined in the success colour, the 2 s green path and the guide flow into `teknesyum-ui/rehber`. The band is saved as `yardimGoruldu` and never returns.
+- Scan rules `rehber/aciklama-yok` (error: a "no description" fallback string), `rehber/simdi-durum` (error: a `Şimdi:` line that names no action) and `rehber/bant-kapanmaz` (error: a first-run band with no persisted `yardimGoruldu` flag).
+- Workflow patterns: `scaffold.js desenler` writes `desenler.css` and `desenler.ts` into `teknesyum-ui/desenler`: the two-press dangerous button, long-press slots (`--dolum`), drag-and-drop eligibility colours, sticky table header, one-line help, workflow separators, problem counter badge, pin and outline emphasis.
+- The guide and the workflow patterns for Avalonia and WPF: `scaffold.js rehber <Namespace> --avalonia|--wpf` writes `Rehber.cs` (right Ctrl balloon, first-run band, 2-second green path, first-press capture) and `scaffold.js desenler <Namespace> --avalonia|--wpf` writes `Desenler.cs` (two-press dangerous button, long-press slot, drag-and-drop eligibility painting, fixed-header table, problem counter badge); colours and sizes come from the theme resource keys, and the headless harness in `test/ekran` checks the band, the balloon and every pattern.
+- Label `update.checking` ("Güncelleme denetleniyor…") in the Turkish and English label files.
+
+### Changed
+
+- The version text keeps its colour change on hover and focus but loses the underline. The update check shows its progress, success and failure in one pill at the top left under the title bar (theme panel fill, 240 ms fade, a pulsing dot while checking) in the React, Electron and Avalonia templates, instead of the bottom-right toast. The Avalonia `SurumDugmesi` gains `DenetleniyorMetni`.
+
 ## [0.37.0] - 2026-10-13
 
 ### Added

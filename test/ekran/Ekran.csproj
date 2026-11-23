@@ -40,6 +40,8 @@
     <SablonCs Include="$(Sablonlar)bildirim/avalonia/BizeUlasin.axaml.cs" Cikti="$(SablonCikti)Kabuk/BizeUlasin.axaml.cs" Link="Kabuk/BizeUlasin.axaml.cs" />
     <SablonCs Include="$(Sablonlar)bildirim/avalonia/Goruntu.cs" Cikti="$(SablonCikti)Kabuk/Goruntu.cs" Link="Kabuk/Goruntu.cs" />
     <SablonCs Include="$(Sablonlar)bildirim/ortak/Bildirim.cs" Cikti="$(SablonCikti)Kabuk/Bildirim.cs" Link="Kabuk/Bildirim.cs" />
+    <SablonCs Include="$(Sablonlar)rehber/avalonia/Rehber.cs" Cikti="$(SablonCikti)Kabuk/Rehber.cs" Link="Kabuk/Rehber.cs" />
+    <SablonCs Include="$(Sablonlar)desenler/avalonia/Desenler.cs" Cikti="$(SablonCikti)Kabuk/Desenler.cs" Link="Kabuk/Desenler.cs" />
     <SablonCs Include="$(Sablonlar)denetim/avalonia/KabukTests.cs" Cikti="$(SablonCikti)Denetim/KabukTests.cs" Link="Denetim/KabukTests.cs" />
   </ItemGroup>
 

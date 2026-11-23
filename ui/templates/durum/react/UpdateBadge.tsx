@@ -55,8 +55,6 @@ export function UpdateBadge({ phase, percent, version, labels, onOpen }: Props) 
   );
 }
 
-const TOAST_MAX = 3;
-
 export type VersionCheck =
   | { state: 'current' }
   | { state: 'available'; latest?: string; notes?: string }
@@ -64,12 +62,14 @@ export type VersionCheck =
 
 export type VersionButtonLabels = {
   check: string;
+  checking: string;
   current: (version: string) => string;
   error: (reason: string) => string;
 };
 
 export const VERSION_BUTTON_LABELS: VersionButtonLabels = {
   check: 'Güncellemeleri denetle',
+  checking: 'Güncelleme denetleniyor…',
   current: (version) => 'Güncel sürümdesiniz (' + version + ')',
   error: (reason) => 'Güncelleme denetlenemedi' + (reason ? ': ' + reason : ''),
 };
@@ -84,29 +84,40 @@ type VersionProps = {
   toastMs?: number;
 };
 
+type Status = { text: string; tone: 'busy' | 'success' | 'danger'; open: boolean };
+
 export function VersionButton({ version, check, install, askFirst, ask, labels, toastMs = 6000 }: VersionProps) {
   const t = { ...VERSION_BUTTON_LABELS, ...labels };
   const [busy, setBusy] = useState(false);
-  const [toasts, setToasts] = useState<{ id: number; text: string; tone: 'success' | 'danger' }[]>([]);
-  const next = useRef(0);
+  const [status, setStatus] = useState<Status>({ text: '', tone: 'busy', open: false });
+  const timer = useRef<number | undefined>(undefined);
 
-  const show = (text: string, tone: 'success' | 'danger') => {
-    const id = next.current++;
-    setToasts((list) => [...list, { id, text, tone }].slice(-TOAST_MAX));
-    window.setTimeout(() => setToasts((list) => list.filter((x) => x.id !== id)), toastMs);
+  const say = (text: string, tone: Status['tone'], hold: boolean) => {
+    window.clearTimeout(timer.current);
+    setStatus({ text, tone, open: true });
+    if (!hold) timer.current = window.setTimeout(() => setStatus((s) => ({ ...s, open: false })), toastMs);
+  };
+
+  const hide = () => {
+    window.clearTimeout(timer.current);
+    setStatus((s) => ({ ...s, open: false }));
   };
 
   const run = async (opener: HTMLElement) => {
     if (busy) return;
     setBusy(true);
+    say(t.checking, 'busy', true);
     try {
       const found = await check();
-      if (found.state === 'current') show(t.current(version), 'success');
-      else if (found.state === 'error') show(t.error(found.message ?? ''), 'danger');
-      else if (askFirst && ask) ask(found, opener);
-      else install(found);
+      if (found.state === 'current') say(t.current(version), 'success', false);
+      else if (found.state === 'error') say(t.error(found.message ?? ''), 'danger', false);
+      else {
+        hide();
+        if (askFirst && ask) ask(found, opener);
+        else install(found);
+      }
     } catch (e) {
-      show(t.error(e instanceof Error ? e.message : String(e)), 'danger');
+      say(t.error(e instanceof Error ? e.message : String(e)), 'danger', false);
     } finally {
       setBusy(false);
     }
@@ -124,15 +135,9 @@ export function VersionButton({ version, check, install, askFirst, ask, labels, 
       >
         {version}
       </button>
-      {toasts.length ? (
-        <div className="tk-toast-stack">
-          {toasts.map((x) => (
-            <div key={x.id} className={'tk-toast tk-toast-' + x.tone} role="status">
-              {x.text}
-            </div>
-          ))}
-        </div>
-      ) : null}
+      <div className={'tk-version-status' + (status.tone === 'busy' ? ' tk-version-status-progress' : '')} role="status" aria-live="polite" data-tone={status.tone} data-open={status.open ? '1' : '0'}>
+        {status.text}
+      </div>
     </>
   );
 }

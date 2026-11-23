@@ -33,11 +33,42 @@ export function mountSyncBadge(host, labels = LABELS) {
 
 const VERSION_LABELS = {
   check: 'Güncellemeleri denetle',
+  checking: 'Güncelleme denetleniyor…',
   current: (version) => 'Güncel sürümdesiniz (' + version + ')',
   error: (reason) => 'Güncelleme denetlenemedi' + (reason ? ': ' + reason : ''),
   install: 'Kur',
   later: 'Sonra',
 };
+
+function statusLine() {
+  let line = document.querySelector('.tk-version-status');
+  if (!line) {
+    line = document.createElement('div');
+    line.className = 'tk-version-status';
+    line.setAttribute('role', 'status');
+    line.setAttribute('aria-live', 'polite');
+    line.dataset.open = '0';
+    document.body.append(line);
+  }
+  return line;
+}
+
+let statusTimer;
+
+function say(text, tone, ms) {
+  const line = statusLine();
+  clearTimeout(statusTimer);
+  line.textContent = text;
+  line.dataset.tone = tone;
+  line.classList.toggle('tk-version-status-progress', tone === 'busy');
+  line.dataset.open = '1';
+  if (ms) statusTimer = setTimeout(() => (line.dataset.open = '0'), ms);
+}
+
+function hideStatus() {
+  clearTimeout(statusTimer);
+  statusLine().dataset.open = '0';
+}
 
 const TOAST_MAX = 3;
 
@@ -85,19 +116,25 @@ export function mountVersionButton(host, { version, confirm = false, labels = VE
   button.addEventListener('click', async () => {
     if (button.getAttribute('aria-busy') === 'true') return;
     button.setAttribute('aria-busy', 'true');
+    say(labels.checking, 'busy', 0);
     try {
       const found = await window.update.check();
-      if (found.state === 'current') showToast(labels.current(version), 'success', toastMs);
-      else if (found.state === 'error') showToast(labels.error(found.message), 'danger', toastMs);
+      if (found.state === 'current') say(labels.current(version), 'success', toastMs);
+      else if (found.state === 'error') say(labels.error(found.message), 'danger', toastMs);
       else if (confirm) {
-        const note = found.notes ? '\n' + found.notes : '';
+        hideStatus();
+        const note = found.notes ? '
+' + found.notes : '';
         showToast((found.latest || '') + note, 'warning', 0, [
           [labels.install, () => window.update.install(found)],
           [labels.later, () => {}],
         ]);
-      } else window.update.install(found);
+      } else {
+        hideStatus();
+        window.update.install(found);
+      }
     } catch (e) {
-      showToast(labels.error(e && e.message ? e.message : String(e)), 'danger', toastMs);
+      say(labels.error(e && e.message ? e.message : String(e)), 'danger', toastMs);
     } finally {
       button.removeAttribute('aria-busy');
     }

@@ -6,6 +6,7 @@
   "update.label": "Güncelleme",
   "update.download": "Yeni sürüm var, indirmek için tıklayın",
   "update.install": "İndirildi, kurmak için tıklayın",
+  "update.checking": "Güncelleme denetleniyor…",
   "update.current": "Güncel sürümdesiniz",
   "update.check": "Güncellemeleri denetle",
   "update.confirmSetting": "Güncellemeden önce onay iste",

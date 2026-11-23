@@ -21,10 +21,13 @@ const KOPRU_DOSYASI = /contextBridge\.exposeInMainWorld/;
 const TOPLU_SENKRON = /\b(cpSync|rmSync)\s*\([^)]*recursive\s*:\s*true/g;
 const ILERLEME_OLAYI = /webContents\.send|onProgress|\btick\s*\(|['"][\w:-]*progress['"]/;
 const SURUM_OGESI = />\s*(?:[Vv]ersion\s*:?\s*|v)\{[^{}]*[Vv]ersion[^{}]*\}\s*<\/([A-Za-z][\w.]*)\s*>/g;
-const SURUM_METNI = /(?:textContent|innerText|innerHTML)\s*=[^;\n]*(?:`v\$\{[^}]*[Vv]ersion|['"]v['"]\s*\+[^;\n]*[Vv]ersion)/g;
+const SURUM_METNI = /(?:textContent|innerText|innerHTML)\s*=[^;\n]*(?:`v\$\{[^}]*[Vv]ersion|['"]v['"]\s*\+)/g;
+const SURUM_YUVASI = /<(span|div|p|a|label)\b[^>]*\b(?:id|class)\s*=\s*["'][^"']*(?:[Ss]urum|[Vv]ersion)[^"']*["'][^>]*>/g;
 const DUGME_ISARETI = /<button\b|createElement\(\s*['"]button['"]|role\s*=\s*["'{]?\s*['"]?button/;
 const XAML_SURUM_YAZISI = /<TextBlock\b[^>]*\bText="(?:v\d[^"]*|[^"]*\{Binding[^}]*[Vv]ersion[^}]*\}[^"]*)"[^>]*>/g;
 const XAML_SURUM_DUGMESI = /<Button\b[^>]*\bContent="[^"]*[Vv]ersion[^"]*"[^>]*>/g;
+const BASLIK_CUBUGU = /<TitleBar|Name="(?:TitleBar|UstCubuk)"|tk-titlebar|data-tauri-drag-region|-webkit-app-region:s*drag/;
+const SURUM_ISARETI = /tk-version|SurumDugmesi|VersionButton|update.check/;
 const SURUM_WEB = ['.tsx', '.jsx', '.html', '.htm'];
 const SURUM_XAML = ['.axaml', '.xaml'];
 const SURUM_KOD = ['.ts', '.tsx', '.js', '.jsx'];
@@ -111,6 +114,9 @@ module.exports = {
             else if (!/\baria-label\s*=/.test(attrs)) say(m.index, 'a button with no accessible name');
           }
         }
+        if (ext === '.html' || ext === '.htm') {
+          for (const m of text.matchAll(SURUM_YUVASI)) say(m.index, 'a plain <' + m[1] + '> slot, not a button');
+        }
         if (SURUM_KOD.includes(ext) && !DUGME_ISARETI.test(text)) {
           for (const m of text.matchAll(SURUM_METNI)) say(m.index, 'written as plain text');
         }
@@ -181,6 +187,22 @@ module.exports = {
   ],
 
   projectRules: [
+    {
+      id: 'surum-yok',
+      severity: 'warn',
+      check(ctx) {
+        const baslik = ctx.files.find((f) => BASLIK_CUBUGU.test(f.text));
+        if (!baslik) return [];
+        if (ctx.files.some((f) => SURUM_ISARETI.test(f.text))) return [];
+        return [
+          {
+            file: baslik.rel,
+            line: 0,
+            message: 'the title bar carries no version button: add the version slot (SurumDugmesi, VersionButton or button.tk-version named update.check).',
+          },
+        ];
+      },
+    },
     {
       id: 'panel-yok',
       severity: 'error',

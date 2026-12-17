@@ -597,6 +597,9 @@ function metricXaml(indent, timeTag) {
     d('GlowMargin', 'motion.glow-margin'),
     d('BgSweepMax', 'motion.bg-sweep-max'),
     t('Stagger', 'motion.stagger'),
+    t('HoverOpenDelay', 'motion.hover-open-delay'),
+    t('HoverCloseDelay', 'motion.hover-close-delay'),
+    t('TooltipDelay', 'motion.tooltip-delay'),
     t('LoadingLoopMin', 'motion.loading-loop-min'),
     t('FrameBudget', 'motion.frame-budget'),
     t('BgRotateMin', 'motion.bg-rotate-min'),
@@ -808,6 +811,9 @@ ${onCss()}${tintCss()}
   --tk-overlay-offset: ${mcss('motion.overlay-offset')};
   --tk-stagger: ${mcss('motion.stagger')};
   --tk-stagger-max: ${mcss('motion.stagger-max')};
+  --tk-hover-open-delay: ${mcss('motion.hover-open-delay')};
+  --tk-hover-close-delay: ${mcss('motion.hover-close-delay')};
+  --tk-tooltip-delay: ${mcss('motion.tooltip-delay')};
   /* An outward glow needs this much clear space; otherwise use a /50 border. */
   --tk-glow-margin: ${mcss('motion.glow-margin')};
   --tk-loading-loop-min: ${mcss('motion.loading-loop-min')};
@@ -825,6 +831,7 @@ ${Et.css(T)}
   --tk-e-spring: ${bezier('spring')};
   --tk-e-in-out: ${bezier('in-out')};
   --tk-e-fast-slow-fast: ${bezier('fast-slow-fast')};
+  --tk-e-enter: ${bezier('enter')};
   --tk-e-emphasized: ${bezier('emphasized')};
   --tk-e-sharp: ${bezier('sharp')};
   --tk-e-linear: ${bezier('linear')};
@@ -1994,6 +2001,9 @@ public static class Palette
     public const int    OverlayOffset  = ${m('motion.overlay-offset')};
     public const int    StaggerMs      = ${m('motion.stagger')};
     public const int    StaggerMax     = ${m('motion.stagger-max')};
+    public const int    HoverOpenDelayMs  = ${m('motion.hover-open-delay')};
+    public const int    HoverCloseDelayMs = ${m('motion.hover-close-delay')};
+    public const int    TooltipDelayMs    = ${m('motion.tooltip-delay')};
     public const int    GlowMargin     = ${m('motion.glow-margin')};
     public const int    LoadingLoopMinMs = ${m('motion.loading-loop-min')};
     public const int    FrameBudgetMs    = ${m('motion.frame-budget')};

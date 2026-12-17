@@ -164,6 +164,9 @@ public static class Palette
     public const int    OverlayOffset  = 4;
     public const int    StaggerMs      = 40;
     public const int    StaggerMax     = 6;
+    public const int    HoverOpenDelayMs  = 600;
+    public const int    HoverCloseDelayMs = 300;
+    public const int    TooltipDelayMs    = 100;
     public const int    GlowMargin     = 24;
     public const int    LoadingLoopMinMs = 1400;
     public const int    FrameBudgetMs    = 16;

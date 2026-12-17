@@ -5,6 +5,16 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.39.0] - 2026-12-17
+
+### Added
+
+- Motion tokens taken from a measured study of two GPU-native apps (`docs/arastirma/argus-rustyfiles-arayuz-analizi.md`): easing `enter` (`--tk-e-enter`, cubic-bezier 0.16, 1, 0.3, 1: most of the distance in the first third), and `motion.hover-open-delay` (600 ms), `motion.hover-close-delay` (300 ms) and `motion.tooltip-delay` (100 ms), emitted as `--tk-hover-open-delay`, `--tk-hover-close-delay`, `--tk-tooltip-delay`, the `HoverOpenDelay`, `HoverCloseDelay`, `TooltipDelay` theme times and the `HoverOpenDelayMs`, `HoverCloseDelayMs`, `TooltipDelayMs` palette constants.
+
+### Fixed
+
+- The label `update.checking` now lives in the token file (`label.version.checking-tr/en`) and in the label map, so `generate` no longer drops it from `labels.tr.json` and `labels.en.json`.
+
 ## [0.38.0] - 2026-11-23
 
 ### Added

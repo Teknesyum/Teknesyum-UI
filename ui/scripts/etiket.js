@@ -8,6 +8,7 @@ const ANAHTARLAR = [
   ['update.label', 'update', ''],
   ['update.download', 'update', 'download-'],
   ['update.install', 'update', 'install-'],
+  ['update.checking', 'version', 'checking-'],
   ['update.current', 'version', 'current-'],
   ['update.check', 'version', 'check-'],
   ['update.confirmSetting', 'version', 'confirm-'],

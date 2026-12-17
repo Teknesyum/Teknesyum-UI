@@ -228,6 +228,9 @@
   <sys:Double x:Key="GlowMargin">24</sys:Double>
   <sys:Double x:Key="BgSweepMax">20</sys:Double>
   <Duration x:Key="Stagger">0:0:0.04</Duration>
+  <Duration x:Key="HoverOpenDelay">0:0:0.6</Duration>
+  <Duration x:Key="HoverCloseDelay">0:0:0.3</Duration>
+  <Duration x:Key="TooltipDelay">0:0:0.1</Duration>
   <Duration x:Key="LoadingLoopMin">0:0:1.4</Duration>
   <Duration x:Key="FrameBudget">0:0:0.016</Duration>
   <Duration x:Key="BgRotateMin">0:0:40</Duration>

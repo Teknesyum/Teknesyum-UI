@@ -255,6 +255,9 @@
   --tk-overlay-offset: var(--tk-sp-1);
   --tk-stagger: 40ms;
   --tk-stagger-max: 6;
+  --tk-hover-open-delay: 600ms;
+  --tk-hover-close-delay: 300ms;
+  --tk-tooltip-delay: 100ms;
   /* An outward glow needs this much clear space; otherwise use a /50 border. */
   --tk-glow-margin: var(--tk-sp-5);
   --tk-loading-loop-min: 1400ms;
@@ -290,6 +293,7 @@
   --tk-e-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
   --tk-e-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   --tk-e-fast-slow-fast: cubic-bezier(0.15, 0.85, 0.85, 0.15);
+  --tk-e-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --tk-e-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
   --tk-e-sharp: cubic-bezier(0.4, 0, 0.6, 1);
   --tk-e-linear: cubic-bezier(0, 0, 1, 1);

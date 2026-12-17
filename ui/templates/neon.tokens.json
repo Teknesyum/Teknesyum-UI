@@ -209,6 +209,7 @@
     "spring": { "bezier": [0.34, 1.36, 0.64, 1], "rationale": "Emphasis spring; used on the web side only." },
     "in-out": { "bezier": [0.4, 0, 0.2, 1], "rationale": "Slow start, fast middle, slow end: an element moving from one place to another on screen." },
     "fast-slow-fast": { "bezier": [0.15, 0.85, 0.85, 0.15], "rationale": "Fast start, slow middle, fast end: a pass that lingers on the midpoint, such as a carousel step or a highlight sweep." },
+    "enter": { "bezier": [0.16, 1, 0.3, 1], "rationale": "Almost all the distance in the first third, then a long settle: panels, toasts and sheets arriving. The curve the GPU-native Argus and rustyfiles (GPUI) use for entry; pair it with a shorter exit on in." },
     "emphasized": { "bezier": [0.05, 0.7, 0.1, 1], "rationale": "Snaps in and settles long: large panels and modals entering; the frame after the input already moves." },
     "sharp": { "bezier": [0.4, 0, 0.6, 1], "rationale": "Short symmetric curve for elements that may return at any moment, such as a drawer or a tooltip." },
     "linear": { "bezier": [0, 0, 1, 1], "rationale": "Constant speed: only for progress, spinners and colour fades, never for movement." }
@@ -290,7 +291,10 @@
     "loading-loop-min": { "value": 1400, "unit": "ms", "rationale": "Loading loop floor; a faster loop reads as an error (motion.md M2)." },
     "frame-budget": { "value": 16, "unit": "ms", "rationale": "Frame budget at the 95th percentile (motion.md M15)." },
     "bg-rotate-min": { "value": 40000, "unit": "ms", "rationale": "Background rotation floor; the shipped value is duration.bg-rotate (motion.md M10)." },
-    "bg-sweep-max": { "value": 20, "unit": "deg", "rationale": "Background gradient angle sweep ceiling; the CSS keyframe runs 150 to 170." }
+    "bg-sweep-max": { "value": 20, "unit": "deg", "rationale": "Background gradient angle sweep ceiling; the CSS keyframe runs 150 to 170." },
+    "hover-open-delay": { "value": 600, "unit": "ms", "rationale": "Hover card opens after the pointer rests this long; a pass-over never opens it (GPUI hover card, 0.6 s)." },
+    "hover-close-delay": { "value": 300, "unit": "ms", "rationale": "Hover card closes this long after the pointer leaves, so a short slip off the edge does not flicker it (GPUI hover card, 0.3 s)." },
+    "tooltip-delay": { "value": 100, "unit": "ms", "rationale": "Tooltip shows after this delay: fast enough to feel instant, slow enough to skip a pass-over (GPUI button tooltip, 100 ms)." }
   },
   "font": {
     "sans": {
@@ -313,7 +317,7 @@
     "brand": { "tr": "Teknesyum", "en": "Teknesyum", "hint-tr": "Teknesyum GitHub sayfasını aç", "hint-en": "Open the Teknesyum GitHub page", "ref": "renk-1", "fs": "fs-1", "weight": "fw-semi", "rationale": "Signature brand chip; colour and weight match the titlebar chip." },
     "support": { "tr": "Destek Ol", "en": "Buy me a coffee", "hint-tr": "Projeyi desteklemek için tıkla", "hint-en": "Click to support the project", "ref": "renk-3-text", "fs": "fs-1", "weight": "fw-semi", "rationale": "Support chip; renk-3-text as in the titlebar support chip." },
     "update": { "tr": "Güncelleme", "en": "Update", "download-tr": "Yeni sürüm var, indirmek için tıklayın", "download-en": "New version available, click to download", "install-tr": "İndirildi, kurmak için tıklayın", "install-en": "Downloaded, click to install", "ref": "text", "fs": "fs-1", "weight": "fw-semi", "rationale": "Two-step update badge: the label and the hint for each step." },
-    "version": { "current-tr": "Güncel sürümdesiniz", "current-en": "You are up to date", "check-tr": "Güncellemeleri denetle", "check-en": "Check for updates", "confirm-tr": "Güncellemeden önce onay iste", "confirm-en": "Ask before updating", "error-tr": "Güncelleme denetlenemedi", "error-en": "Could not check for updates", "ref": "text-muted", "fs": "fs-1", "weight": "fw-body", "rationale": "Version text as a button: quiet grey (text-muted), smallest step; hover and focus turn renk-1. The words are the check button name, the up-to-date toast, the confirm setting and the error toast." },
+    "version": { "checking-tr": "Güncelleme denetleniyor…", "checking-en": "Checking for updates…", "current-tr": "Güncel sürümdesiniz", "current-en": "You are up to date", "check-tr": "Güncellemeleri denetle", "check-en": "Check for updates", "confirm-tr": "Güncellemeden önce onay iste", "confirm-en": "Ask before updating", "error-tr": "Güncelleme denetlenemedi", "error-en": "Could not check for updates", "ref": "text-muted", "fs": "fs-1", "weight": "fw-body", "rationale": "Version text as a button: quiet grey (text-muted), smallest step; hover and focus turn renk-1. The words are the check button name, the up-to-date toast, the confirm setting and the error toast." },
     "sync": { "tr": "Eşitlendi", "en": "Synced", "offline-tr": "Çevrimdışı", "offline-en": "Offline", "hint-tr": "Şimdi eşitle", "hint-en": "Sync now", "ref": "text", "fs": "fs-1", "weight": "fw-semi", "rationale": "Sync badge states; the state colour comes from the role tokens." },
     "title": { "tr": "Uygulama adı", "en": "Application name", "ref": "text", "accent-ref": "renk-2-text", "fs": "fs-3", "weight": "fw-semi", "rationale": "Window title: the app name, its accent part and their look." }
   }

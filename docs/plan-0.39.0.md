@@ -9,8 +9,14 @@ Kaynak: `docs/arastirma/argus-rustyfiles-arayuz-analizi.md` (Argus ve rustyfiles
 3. Üretilen dosyalar yenilendi, `npm test` 606 geçti.
 4. Sürüm 0.39.0, CHANGELOG.
 
+## Eklendi (aynı tur, kaynak okumasından)
+
+1. Yay jetonları: `spring-control-ms`, `spring-move-ms`, `spring-move-damping`.
+2. Linux (WSL2) derleme denetimi geçti; ayrıntı raporun 6. bölümünde.
+
 ## Sonraki Tur (onay bekler)
 
+0. Kesilebilir yay yardımcısı (tarayıcı, WPF, Avalonia) ve sabit süreli geometri geçişini uyaran kural.
 1. Gölge ölçeği sm/md/lg, negatif yayılmalı; `shadow-panel` ile ilişkisi karar ister.
 2. Çıkış süresi giriş süresinden uzunsa uyaran kural.
 3. Avalonia ve WPF için Mica arka plan seçeneği.

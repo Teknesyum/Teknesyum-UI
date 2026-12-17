@@ -11,6 +11,8 @@ All notable changes to this project are documented here. The format follows
 
 - Motion tokens taken from a measured study of two GPU-native apps (`docs/arastirma/argus-rustyfiles-arayuz-analizi.md`): easing `enter` (`--tk-e-enter`, cubic-bezier 0.16, 1, 0.3, 1: most of the distance in the first third), and `motion.hover-open-delay` (600 ms), `motion.hover-close-delay` (300 ms) and `motion.tooltip-delay` (100 ms), emitted as `--tk-hover-open-delay`, `--tk-hover-close-delay`, `--tk-tooltip-delay`, the `HoverOpenDelay`, `HoverCloseDelay`, `TooltipDelay` theme times and the `HoverOpenDelayMs`, `HoverCloseDelayMs`, `TooltipDelayMs` palette constants.
 
+- Spring tokens `motion.spring-control-ms` (180), `motion.spring-move-ms` (280) and `motion.spring-move-damping` (0.85): `--tk-spring-control`, `--tk-spring-move`, `--tk-spring-move-damping`, theme times `SpringControl`, `SpringMove`, `SpringMoveDamping` and palette constants `SpringControlMs`, `SpringMoveMs`, `SpringMoveDamping`. A spring reverses from its current speed when interrupted, which a fixed-time transition cannot.
+
 ### Fixed
 
 - The label `update.checking` now lives in the token file (`label.version.checking-tr/en`) and in the label map, so `generate` no longer drops it from `labels.tr.json` and `labels.en.json`.

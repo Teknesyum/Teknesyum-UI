@@ -167,6 +167,9 @@ public static class Palette
     public const int    HoverOpenDelayMs  = 600;
     public const int    HoverCloseDelayMs = 300;
     public const int    TooltipDelayMs    = 100;
+    public const int    SpringControlMs   = 180;
+    public const int    SpringMoveMs      = 280;
+    public const double SpringMoveDamping = 0.85;
     public const int    GlowMargin     = 24;
     public const int    LoadingLoopMinMs = 1400;
     public const int    FrameBudgetMs    = 16;

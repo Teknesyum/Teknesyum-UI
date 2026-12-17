@@ -258,6 +258,9 @@
   --tk-hover-open-delay: 600ms;
   --tk-hover-close-delay: 300ms;
   --tk-tooltip-delay: 100ms;
+  --tk-spring-control: 180ms;
+  --tk-spring-move: 280ms;
+  --tk-spring-move-damping: 0.85;
   /* An outward glow needs this much clear space; otherwise use a /50 border. */
   --tk-glow-margin: var(--tk-sp-5);
   --tk-loading-loop-min: 1400ms;

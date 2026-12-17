@@ -124,3 +124,13 @@ Aday (sonraki tur, ayrıca onay gerekir):
 Kaynak koddan okunan kaynaklar: `crates/component/src/theme/motion.rs`,
 `crates/base/src/theme_tokens.rs`, `crates/base/src/scrollbar.rs`,
 `crates/component/src/notification.rs`, `hover_card.rs`, `dialog/dialog.rs`.
+
+## 6. Ek: Kaynak Okuması ve Linux Derlemesi (2026-12-17)
+
+- **Yaylı hareket asıl fark.** `Switch` düğmesinin konumu sabit süreli geçiş değil, `spring_move` yayı (tepki 280 ms, sönüm 0,85). Düğme yarı yoldayken tekrar çevrilirse yay mevcut hızıyla döner; CSS geçişi ise yeni eğrinin başlangıç hızına zıplar. "Smooth" hissin ana kaynağı bu. Teknesyum'a `motion.spring-control-ms`, `spring-move-ms` ve `spring-move-damping` jetonları olarak eklendi.
+- **Sönüm yalnız serbest alanda.** Kaynak yorumu: 1 altı sönüm hedefi aşıp geri döner; yükseklik veya opaklık gibi sınırlı değerler 1 kalmalı. Jeton gerekçesine yazıldı.
+- **Azaltılmış hareket çatıda.** `reduce_motion.rs` işletim sistemi ayarını (Windows: `SPI_GETCLIENTAREAANIMATION`) başlangıçta okuyor; her geçiş, yay ve belirme bunu sorar. Teknesyum kuralları bunu zaten istiyor.
+- **Linux derlemesi.** WSL2 Ubuntu 26.04'te Rust 1.100.1 kuruldu. `cargo check -p gpui-component -p hello_world` ilk denemede `fontconfig` geliştirme paketi yüzünden düştü; `libfontconfig-dev`, `libxkbcommon-dev`, `libwayland-dev`, `libvulkan-dev` ve ilgili X11 paketleri kurulunca 31 sn'de geçti (`EXIT=0`). Pencere açılmadı; macOS denenmedi.
+- **Bulunan kusur.** Yalnız bir `cargo` uyarısı: `gpui-component` bildiriminde kullanılmayan `enum-iterator` bağımlılığı. Çatıda daha ciddi bir hata görmedim; "daha iyisini inşa et" için şimdilik ortada hata yok.
+
+Sonraki aday: tarayıcı için kesilebilir yay yardımcısı (`requestAnimationFrame`, hızı koruyan ters çevirme), WPF/Avalonia için eşdeğeri ve sabit süreli geometri geçişini uyaran kural.

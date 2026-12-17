@@ -227,6 +227,9 @@
     <sys:TimeSpan x:Key="HoverOpenDelay">0:0:0.6</sys:TimeSpan>
     <sys:TimeSpan x:Key="HoverCloseDelay">0:0:0.3</sys:TimeSpan>
     <sys:TimeSpan x:Key="TooltipDelay">0:0:0.1</sys:TimeSpan>
+    <sys:TimeSpan x:Key="SpringControl">0:0:0.18</sys:TimeSpan>
+    <sys:TimeSpan x:Key="SpringMove">0:0:0.28</sys:TimeSpan>
+    <sys:Double x:Key="SpringMoveDamping">0.85</sys:Double>
     <sys:TimeSpan x:Key="LoadingLoopMin">0:0:1.4</sys:TimeSpan>
     <sys:TimeSpan x:Key="FrameBudget">0:0:0.016</sys:TimeSpan>
     <sys:TimeSpan x:Key="BgRotateMin">0:0:40</sys:TimeSpan>

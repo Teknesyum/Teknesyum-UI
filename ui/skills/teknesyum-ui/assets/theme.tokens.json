@@ -294,7 +294,10 @@
     "bg-sweep-max": { "value": 20, "unit": "deg", "rationale": "Background gradient angle sweep ceiling; the CSS keyframe runs 150 to 170." },
     "hover-open-delay": { "value": 600, "unit": "ms", "rationale": "Hover card opens after the pointer rests this long; a pass-over never opens it (GPUI hover card, 0.6 s)." },
     "hover-close-delay": { "value": 300, "unit": "ms", "rationale": "Hover card closes this long after the pointer leaves, so a short slip off the edge does not flicker it (GPUI hover card, 0.3 s)." },
-    "tooltip-delay": { "value": 100, "unit": "ms", "rationale": "Tooltip shows after this delay: fast enough to feel instant, slow enough to skip a pass-over (GPUI button tooltip, 100 ms)." }
+    "tooltip-delay": { "value": 100, "unit": "ms", "rationale": "Tooltip shows after this delay: fast enough to feel instant, slow enough to skip a pass-over (GPUI button tooltip, 100 ms)." },
+    "spring-control-ms": { "value": 180, "unit": "ms", "rationale": "Response of the control spring (switch thumb, small toggles): the period one undamped swing would take, not an end time. Damping 1, no overshoot (GPUI spring_control)." },
+    "spring-move-ms": { "value": 280, "unit": "ms", "rationale": "Response of the move spring (a panel or indicator travelling to a new place). Reversed mid-flight it turns around from its current speed instead of restarting (GPUI spring_move)." },
+    "spring-move-damping": { "value": 0.85, "rationale": "Damping ratio of the move spring: below 1 it passes the target slightly and returns. Only for a value with free room; a height or an opacity stays at 1." }
   },
   "font": {
     "sans": {

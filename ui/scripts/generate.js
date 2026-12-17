@@ -600,6 +600,9 @@ function metricXaml(indent, timeTag) {
     t('HoverOpenDelay', 'motion.hover-open-delay'),
     t('HoverCloseDelay', 'motion.hover-close-delay'),
     t('TooltipDelay', 'motion.tooltip-delay'),
+    t('SpringControl', 'motion.spring-control-ms'),
+    t('SpringMove', 'motion.spring-move-ms'),
+    d('SpringMoveDamping', 'motion.spring-move-damping'),
     t('LoadingLoopMin', 'motion.loading-loop-min'),
     t('FrameBudget', 'motion.frame-budget'),
     t('BgRotateMin', 'motion.bg-rotate-min'),
@@ -814,6 +817,9 @@ ${onCss()}${tintCss()}
   --tk-hover-open-delay: ${mcss('motion.hover-open-delay')};
   --tk-hover-close-delay: ${mcss('motion.hover-close-delay')};
   --tk-tooltip-delay: ${mcss('motion.tooltip-delay')};
+  --tk-spring-control: ${mcss('motion.spring-control-ms')};
+  --tk-spring-move: ${mcss('motion.spring-move-ms')};
+  --tk-spring-move-damping: ${mcss('motion.spring-move-damping')};
   /* An outward glow needs this much clear space; otherwise use a /50 border. */
   --tk-glow-margin: ${mcss('motion.glow-margin')};
   --tk-loading-loop-min: ${mcss('motion.loading-loop-min')};
@@ -2004,6 +2010,9 @@ public static class Palette
     public const int    HoverOpenDelayMs  = ${m('motion.hover-open-delay')};
     public const int    HoverCloseDelayMs = ${m('motion.hover-close-delay')};
     public const int    TooltipDelayMs    = ${m('motion.tooltip-delay')};
+    public const int    SpringControlMs   = ${m('motion.spring-control-ms')};
+    public const int    SpringMoveMs      = ${m('motion.spring-move-ms')};
+    public const double SpringMoveDamping = ${m('motion.spring-move-damping')};
     public const int    GlowMargin     = ${m('motion.glow-margin')};
     public const int    LoadingLoopMinMs = ${m('motion.loading-loop-min')};
     public const int    FrameBudgetMs    = ${m('motion.frame-budget')};

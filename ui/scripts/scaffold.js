@@ -57,6 +57,10 @@ const HELP = [
   '                          drag-and-drop eligibility colours, sticky header, one-line help, problem badge',
   '      --avalonia | --wpf  the same patterns as controls (IkiBasisDugme, UzunBasisYuvasi, SurukleUygunluk, SabitTablo,',
   '                          SorunRozeti); need the namespace, e.g. desenler Runly --wpf (default: the web files)',
+  '  hareket                 the spring helper into teknesyum-ui/hareket: a value that follows its target and, when the',
+  '                          target changes mid-flight, turns around at its current speed instead of restarting (yay.ts)',
+  '      --avalonia | --wpf  the same spring as Yay and YayAyarlari, tokens read from SpringControl, SpringMove and',
+  '                          SpringMoveDamping; need the namespace, e.g. hareket Runly --wpf (default: yay.ts)',
   '  ilerleme                progress bar into teknesyum-ui/ilerleme (React ProgressBar)',
   '      --electron          also main-process work.ts (ranged percent) and fstree.ts (async pooled copy/remove)',
   '      --tauri             also setup.rs (hidden launch)',
@@ -493,6 +497,17 @@ const TARGETS = {
     const kabuk = args.includes('--wpf') ? 'wpf' : args.includes('--avalonia') ? 'avalonia' : null;
     return kabuk ? avaloniaShell(root, 'desenler', name, kabuk) : copies(root, 'desenler', ['desenler.css', 'desenler.ts']);
   },
+  hareket: (root, args, name) => {
+    const kabuk = args.includes('--wpf') ? 'wpf' : args.includes('--avalonia') ? 'avalonia' : null;
+    if (kabuk) {
+      const plan = avaloniaShell(root, 'hareket', name, kabuk);
+      plan.note += '\nanimate with new Yay(YayAyarlari.Kontrol, (x, v) => ...); y.Git(target) again mid-flight keeps the speed; Yay.AzHareket (Avalonia) reads the reduced-motion setting';
+      return plan;
+    }
+    const plan = copies(root, 'hareket', ['yay.ts']);
+    plan.note = '  const y = yay({ ayar: yayJeton("kontrol"), guncelle: (x) => el.style.setProperty("--x", x + "px") }); y.git(target) again mid-flight keeps the speed; prefers-reduced-motion snaps';
+    return plan;
+  },
   ilerleme: (root, args) => {
     const names = ['react/ProgressBar.tsx', 'react/progressbar.css'];
     if (args.includes('--electron')) names.push('electron/work.ts', 'electron/fstree.ts');
@@ -530,7 +545,7 @@ function emit(root, plan) {
   return lines.join('\n');
 }
 
-const BOOKS = { kur: 'guncelleme-paneli', durum: 'guncelleme-paneli', ustcubuk: 'ui-duzeni', temalar: 'temalar', bildirim: 'bildirim', rehber: 'ui-duzeni', desenler: 'ui-duzeni' };
+const BOOKS = { kur: 'guncelleme-paneli', durum: 'guncelleme-paneli', ustcubuk: 'ui-duzeni', temalar: 'temalar', bildirim: 'bildirim', rehber: 'ui-duzeni', desenler: 'ui-duzeni', hareket: 'ui-duzeni' };
 
 function shelfNote(target) {
   const book = BOOKS[target];

@@ -272,6 +272,14 @@ foreach (var (klasor, yap, genislik, yukseklik) in bilesenler)
     Console.WriteLine($"desenler: iki basis={ikiTamam} uzun basis={yuvaTamam} ({string.Join(",", yuvaKayit)}) surukle={surukleTamam} rozet={rozetTamam} tablo={tabloTamam} tamam={desenTamam}");
     if (!desenTamam) toplam++;
 }
+{
+    var hareket = Ekran.Kabuk.YayAyarlari.Hareket;
+    var kontrol = Ekran.Kabuk.YayAyarlari.Kontrol;
+    var (yx, yv) = Ekran.Kabuk.Yay.Adim(0.4, 3, 1, 120, hareket);
+    var jetonTamam = hareket.TepkiMs == 280 && hareket.Sonum == 0.85 && kontrol.TepkiMs == 180 && kontrol.Sonum == 1;
+    Console.WriteLine($"yay: hareket={hareket.TepkiMs}ms/{hareket.Sonum} kontrol={kontrol.TepkiMs}ms/{kontrol.Sonum} adim={yx:R}/{yv:R} jeton tamam={jetonTamam}");
+    if (!jetonTamam) toplam++;
+}
 Console.WriteLine("toplam tasma: " + toplam);
 return toplam == 0 ? 0 : 1;
 

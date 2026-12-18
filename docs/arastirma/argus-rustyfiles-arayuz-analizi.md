@@ -134,3 +134,13 @@ Kaynak koddan okunan kaynaklar: `crates/component/src/theme/motion.rs`,
 - **Bulunan kusur.** Yalnız bir `cargo` uyarısı: `gpui-component` bildiriminde kullanılmayan `enum-iterator` bağımlılığı. Çatıda daha ciddi bir hata görmedim; "daha iyisini inşa et" için şimdilik ortada hata yok.
 
 Sonraki aday: tarayıcı için kesilebilir yay yardımcısı (`requestAnimationFrame`, hızı koruyan ters çevirme), WPF/Avalonia için eşdeğeri ve sabit süreli geometri geçişini uyaran kural.
+
+## 7. Ek: Özellik Envanteri (2026-12-18)
+
+- **Argus** da GPUI ile çiziliyor (`gpui_base::motion`, `gpui_component::plot`, `table`, `tooltip` izleri ikili dosyada; Tauri izleri bağımlılıktan). Sayfalar: işlemler (sütunlar, sızıntı denetimi, kullanıcı grupları, WebView işlemleri), performans (CPU, bellek, disk, GPU, ağ, pil), başlangıç yöneticisi, hizmetler, bağlantılar, geçmiş (kayıt, aralık, eşik, tablo), tepsi, ilk açılış, güncelleme (kanal, vekil yolu), ayarlar (görünüm, hareket, yazı tipleri, kısayollar, sensörler, yetki).
+- **rustyfiles** ayarları: cam malzeme (`hg_frost` 52, `hg_refraction` 67, `hg_saturation` 62, `hg_tint` 50, `hg_surface` 50), Mica, arka plan opaklığı 0,20, `smooth_scroll`, `cursor_blur` 25, `dock_magnify`, `animations = system`. DirectLook: `look_transition`, `look_hold_to_close`, `look_backdrop = mica`.
+- **gpui-component** bileşenleri: accordion, avatar, breadcrumb, carousel, chart, command, dialog, dock, form, hover_card, list, menu, notification, plot, popover, sheet, sidebar, skeleton, shimmer, stepper, tab, table, tooltip, tree, virtual_list. Taban: odak tuzağı, canlı bölge, durum katmanı, yerleştirici (`positioner`), kaydırma lastiği.
+- **Sayılar:** lastik kaydırma izleme 0,075, dönüş 12,5/sn, en çok 36 px; dokunmatikte izleme 0,55, tepki 524 ms. İskelet 2 sn, parıltı 2 sn, yayılma %30, 12 katman. Bildirim 400/200 ms.
+- **Durum katman sırası:** örnek stili, değer durumları (işaretli, basılı, seçili, odaklı), devre dışı en son.
+
+Karar tablosu ve sürüm sırası: `docs/plan-0.40.0.md`. Ölçümler: `docs/arastirma/yay-olcumleri.md`.

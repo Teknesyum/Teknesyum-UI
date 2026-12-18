@@ -55,6 +55,8 @@ const KEYFRAME_BANNED = new Set([
   'flex',
   'flex-basis',
 ]);
+const TOGGLE_PART = /[-_.](thumb|knob|handle|indicator|segment-pill|slider-fill)(?![\w-])/i;
+const MOVING = /\b(transform|translate|left|right|inset|width)\b/;
 const EASING_KEYWORD = /(^|[\s,])(ease-in-out|ease-in|ease-out|ease|linear|step-start|step-end)([\s,]|$)/;
 const NATIVE_CONTROL = /^(button|input|select|textarea|fieldset|option|a)$/i;
 const XAML_CONTROL = /^(Button|ToggleButton|RepeatButton|CheckBox|RadioButton|ComboBox|TextBox|Slider|MenuItem|TabItem|HyperlinkButton)$/;
@@ -669,6 +671,28 @@ module.exports = {
               line: r.line,
               message:
                 oneLine(r.selector) + ' animates ' + banned.join(', ') + ' — opacity and transform only',
+            });
+        }
+        return out;
+      },
+    },
+    {
+      id: 'spring-toggle-transition',
+      severity: 'warn',
+      exts: STYLE,
+      check(file, text) {
+        if (/\byay\s*\(|\blinear\(/.test(text)) return [];
+        const out = [];
+        for (const r of flatRules(file, text)) {
+          if (!TOGGLE_PART.test(oneLine(r.selector))) continue;
+          const moved = decls(r.body).find(
+            (d) => (d.prop === 'transition' || d.prop === 'transition-property') && MOVING.test(d.value) && !/^\s*none\b/.test(d.value)
+          );
+          if (moved)
+            out.push({
+              line: r.line,
+              message:
+                oneLine(r.selector) + ' moves with a fixed-time transition — reversed mid-flight it restarts at zero speed; drive it with yay() from teknesyum-ui/hareket',
             });
         }
         return out;

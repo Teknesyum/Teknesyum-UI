@@ -1,0 +1,4 @@
+.tk-switch-thumb {
+  transform: translateX(0);
+  transition: transform var(--tk-d-normal) var(--tk-e-out);
+}

@@ -1,0 +1,6 @@
+.tk-switch-thumb {
+  transform: translateX(var(--x, 0px));
+}
+.tk-card {
+  transition: transform var(--tk-d-normal) var(--tk-e-out);
+}

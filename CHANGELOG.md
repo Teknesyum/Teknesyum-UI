@@ -5,6 +5,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.40.0] - 2026-12-18
+
+### Added
+
+- Interruptible spring helper `hareket/yay.ts` (web), `hareket/wpf/Yay.cs` and `hareket/avalonia/Yay.cs`: exact closed-form step, independent of frame rate, speed kept when the target changes mid-flight, reads `--tk-spring-*` / `SpringControl` / `SpringMove` tokens, snaps under reduced motion. `scaffold.js hareket [--wpf|--avalonia]` copies it.
+- Scanner rule `spring-toggle-transition` (warn): a thumb, knob, handle or indicator moved by a fixed-time transition.
+- `test/yay.js` (12 checks) and measurements in `docs/arastirma/yay-olcumleri.md`: control spring settles in 267 ms with no overshoot, move spring in 400 ms with 0.63 % overshoot; the C# and JS steps agree to 16 digits; a CSS transition reversed mid-flight jumps from 6.1/s to -0.05/s while the spring does not jump.
+- `docs/plan-0.40.0.md`: feature inventory of both studied apps with a decision table and the release order up to a Rust/GPUI target (0.44.0); section 7 of the analysis report.
+
 ## [0.39.0] - 2026-12-17
 
 ### Added

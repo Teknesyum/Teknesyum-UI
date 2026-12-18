@@ -24,6 +24,7 @@ const SUITES = [
   ['hooks', require('./hooks')],
   ['rafkitap', require('./rafkitap')],
   ['esle', require('./esle')],
+  ['yay', require('./yay')],
 ];
 
 function main() {

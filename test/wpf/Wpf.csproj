@@ -23,6 +23,7 @@
     <SablonCs Include="$(Sablonlar)bildirim/ortak/Bildirim.cs" Cikti="$(SablonCikti)Kabuk/Bildirim.cs" Link="Kabuk/Bildirim.cs" />
     <SablonCs Include="$(Sablonlar)rehber/wpf/Rehber.cs" Cikti="$(SablonCikti)Kabuk/Rehber.cs" Link="Kabuk/Rehber.cs" />
     <SablonCs Include="$(Sablonlar)desenler/wpf/Desenler.cs" Cikti="$(SablonCikti)Kabuk/Desenler.cs" Link="Kabuk/Desenler.cs" />
+    <SablonCs Include="$(Sablonlar)hareket/wpf/Yay.cs" Cikti="$(SablonCikti)Kabuk/Yay.cs" Link="Kabuk/Yay.cs" />
   </ItemGroup>
 
   <ItemGroup>

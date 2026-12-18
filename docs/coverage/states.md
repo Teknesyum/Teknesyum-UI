@@ -22,6 +22,7 @@ and prints pass/fail. `_write.js` regenerates the fixtures.
 | Only `opacity` and `transform` animated | `animated-property` | error | Scoped to `@keyframes`, see below |
 | No raw easings outside the token file | `raw-easing` | error | Duration half is core's |
 | Infinite loops only under `motion-safe:`, progress or app background | `infinite-loop-scope` | error | Split, see below |
+| Toggle parts (thumb, knob, handle, indicator) move by `yay()`, not a fixed-time transition | `spring-toggle-transition` | warn | A file that already calls `yay(` or `linear(` is exempt |
 | WPF storyboards read `SystemParameters.ClientAreaAnimation` | `wpf-animation-guard` | warn | Downgraded, see below |
 | WPF storyboards touch only `RenderTransform`/`Opacity` | `storyboard-target` | error | `Freeze()` half skipped, see below |
 | Avalonia `RenderTransform` set as a string, not an object | `avalonia-transform-object` | error | |

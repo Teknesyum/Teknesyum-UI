@@ -96,6 +96,9 @@ const F = {
   'wpf-animation-guard.bad.xaml': `<Storyboard RepeatBehavior="Forever">\n  <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" />\n</Storyboard>\n`,
   'wpf-animation-guard.good.xaml': `<!-- SystemParameters.ClientAreaAnimation is read before this storyboard starts -->\n<Storyboard RepeatBehavior="Forever">\n  <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" />\n</Storyboard>\n`,
 
+  'spring-toggle-transition.bad.css': `.tk-switch-thumb {\n  transform: translateX(0);\n  transition: transform var(--tk-d-normal) var(--tk-e-out);\n}\n`,
+  'spring-toggle-transition.good.css': `.tk-switch-thumb {\n  transform: translateX(var(--x, 0px));\n}\n.tk-card {\n  transition: transform var(--tk-d-normal) var(--tk-e-out);\n}\n`,
+
   'hero-glow-forced-colors.bad.css': `.tk-hero {\n  filter: drop-shadow(var(--tk-glow-hero));\n}\n`,
   'hero-glow-forced-colors.good.css': `.tk-hero {\n  filter: drop-shadow(var(--tk-glow-hero));\n}\n@media (forced-colors: active) {\n  .tk-hero {\n    filter: none;\n  }\n}\n`,
 };

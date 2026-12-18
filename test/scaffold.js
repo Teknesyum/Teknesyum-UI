@@ -162,8 +162,8 @@ function copies() {
   const desenDizin = path.join(desenKok, 'teknesyum-ui', 'desenler');
   L.ok('desenler writes the pattern stylesheet and helpers', desenler.status === 0 && ['desenler.css', 'desenler.ts'].every((n) => fs.existsSync(path.join(desenDizin, n))), desenler.stderr);
 
-  for (const hedef of ['rehber', 'desenler']) {
-    const dosya = hedef === 'rehber' ? 'Rehber.cs' : 'Desenler.cs';
+  for (const hedef of ['rehber', 'desenler', 'hareket']) {
+    const dosya = { rehber: 'Rehber.cs', desenler: 'Desenler.cs', hareket: 'Yay.cs' }[hedef];
     for (const kind of ['avalonia', 'wpf']) {
       const kok = L.tmp('tkui-' + hedef + '-' + kind + '-');
       const sonuc = scaffold(kok, [hedef, 'Runly', '--' + kind]);
@@ -175,6 +175,10 @@ function copies() {
       L.ok(hedef + ' --' + kind + ' without a namespace is refused', adsizHedef.status !== 0 && /needs the application namespace/.test(adsizHedef.stderr + adsizHedef.stdout));
     }
   }
+
+  const yayKok = L.tmp('tkui-hareket-');
+  const yayWeb = scaffold(yayKok, ['hareket']);
+  L.ok('hareket writes the spring helper for the web', yayWeb.status === 0 && fs.existsSync(path.join(yayKok, 'teknesyum-ui', 'hareket', 'yay.ts')), yayWeb.stderr);
 
   const hesap = fs.readFileSync(path.join(__dirname, '..', 'ui', 'templates', 'temalar', 'ortak', 'TemaHesap.cs'), 'utf8');
   const anahtarlar = [...new Set([...hesap.matchAll(/\["([A-Za-z0-9]+)"\]\s*=/g)].map((m) => m[1]))];

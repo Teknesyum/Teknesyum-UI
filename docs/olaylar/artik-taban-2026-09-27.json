@@ -1,0 +1,843 @@
+{
+  "AbxPilot": [
+    {
+      "rel": "src/AbxPilot.Desktop/bin",
+      "mb": 1890.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tmp",
+      "mb": 1339.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/AbxPilot.UiTests/bin",
+      "mb": 554.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.Android/obj",
+      "mb": 374.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.Android/bin",
+      "mb": 80.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/AbxPilot.Tests/bin",
+      "mb": 35.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "trash",
+      "mb": 7.9,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "tools/AbxPilot.KbCompiler/bin",
+      "mb": 3.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.UI/bin",
+      "mb": 3.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.UI/obj",
+      "mb": 3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.Data/obj",
+      "mb": 2.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.Data/bin",
+      "mb": 1.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/AbxPilot.Desktop/obj",
+      "mb": 1.3,
+      "neden": "silinebilir"
+    }
+  ],
+  "ArctisPil": [
+    {
+      "rel": "trash",
+      "mb": 73.5,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "bin",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    }
+  ],
+  "CodeXray": [
+    {
+      "rel": "src-tauri/target",
+      "mb": 4358.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "node_modules",
+      "mb": 219.9,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "dist",
+      "mb": 11.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "trash",
+      "mb": 9.2,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "coverage",
+      "mb": 9.1,
+      "neden": "silinebilir"
+    }
+  ],
+  "DustyBytes": [
+    {
+      "rel": "src/DustyBytes.App/bin",
+      "mb": 500.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Tests/bin",
+      "mb": 379.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tmp",
+      "mb": 262.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "bin",
+      "mb": 131.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Scan.Tests/bin",
+      "mb": 124.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Safety.Tests/bin",
+      "mb": 64.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Uninstall.Tests/bin",
+      "mb": 64,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Rules.Tests/bin",
+      "mb": 64,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Units.Tests/bin",
+      "mb": 62.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Signals.Tests/bin",
+      "mb": 29.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/DustyBytes.App/obj",
+      "mb": 6.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/DustyBytes.Worker/bin",
+      "mb": 2.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/DustyBytes.Clean/obj",
+      "mb": 1.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/DustyBytes.Clean/bin",
+      "mb": 1.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/DustyBytes.Tests/obj",
+      "mb": 1.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/DustyBytes.Units/bin",
+      "mb": 1,
+      "neden": "silinebilir"
+    }
+  ],
+  "MurphyEngine": [
+    {
+      "rel": "trash",
+      "mb": 2487,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "engine/target",
+      "mb": 1578.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/bin",
+      "mb": 1547.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "dist",
+      "mb": 254.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "vendor/viridithas/target",
+      "mb": 192.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "bookgen/target",
+      "mb": 33.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/p1_sf28.log",
+      "mb": 15,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/o1_sf28.log",
+      "mb": 11.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/n3_sf28.log",
+      "mb": 10.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/proxy2200.log",
+      "mb": 8.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/g3_sf.log",
+      "mb": 8.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/proxy2500.log",
+      "mb": 8.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/a2_sf28.log",
+      "mb": 8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/f1_sf28.log",
+      "mb": 8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/a2b_sf28.log",
+      "mb": 8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/r1_sf28.log",
+      "mb": 7.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/s1_sf28.log",
+      "mb": 6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/g3_maia.log",
+      "mb": 3.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/e2_sf.log",
+      "mb": 2.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/e1_sf.log",
+      "mb": 2.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/d1_sf.log",
+      "mb": 2.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/t2_p2500.log",
+      "mb": 2.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/a3b_sf.log",
+      "mb": 2.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/t1_p2500.log",
+      "mb": 2,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/c4_sf.log",
+      "mb": 1.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/g2_maia.log",
+      "mb": 1.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/a3_sf.log",
+      "mb": 1.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/e2_sf28.log",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "data/matches/b0_sf.log",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    }
+  ],
+  "Quizloop": [
+    {
+      "rel": "node_modules",
+      "mb": 702.4,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "dist",
+      "mb": 382.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "sources/lange-anestezi-7/build",
+      "mb": 194.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/quizforge/node_modules",
+      "mb": 53.6,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "out",
+      "mb": 5.5,
+      "neden": "silinebilir"
+    }
+  ],
+  "RepoWarden": [],
+  "Runly": [
+    {
+      "rel": "src/Runly.Settings/bin",
+      "mb": 327,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "dist",
+      "mb": 151.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher.Gui/bin",
+      "mb": 111.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher.Console/bin",
+      "mb": 111.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher/bin",
+      "mb": 40.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/Runly.Core.Tests/bin",
+      "mb": 21.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher.Console/obj",
+      "mb": 17.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher.Gui/obj",
+      "mb": 17.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Launcher/obj",
+      "mb": 17.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Settings/obj",
+      "mb": 3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/Runly.UiAudit/bin",
+      "mb": 1.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/Runly.Core.Tests/obj",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/Runly.Core/obj",
+      "mb": 1.1,
+      "neden": "silinebilir"
+    }
+  ],
+  "Teknesyum-Base": [
+    {
+      "rel": "src-tauri/target",
+      "mb": 24010.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "node_modules",
+      "mb": 87.3,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "tmp",
+      "mb": 30.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "trash",
+      "mb": 18.8,
+      "neden": "trash (senin kararın)"
+    }
+  ],
+  "Teknesyum-Core": [
+    {
+      "rel": "tmp",
+      "mb": 53.7,
+      "neden": "silinebilir"
+    }
+  ],
+  "Teknesyum-UI": [
+    {
+      "rel": "trash",
+      "mb": 563.1,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "ui/onizleme/masaustu/node_modules",
+      "mb": 380.1,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "test/ekran/Testler/bin",
+      "mb": 112.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "test/ekran/bin",
+      "mb": 107.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "test/ekran/obj",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    }
+  ],
+  "Usb-Guard": [],
+  "VideoEdit": [
+    {
+      "rel": ".venv/Lib/site-packages/nvidia/cudnn/bin",
+      "mb": 904.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".venv/Lib/site-packages/nvidia/cublas/bin",
+      "mb": 752.2,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "arayuz/node_modules",
+      "mb": 188.4,
+      "neden": "node_modules (yalnız rapor)"
+    },
+    {
+      "rel": "trash",
+      "mb": 68.2,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "edits/yesil-gozluk/calisma/olcum-rms.log",
+      "mb": 15.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/__pycache__",
+      "mb": 3.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".venv/Lib/site-packages/torch/bin",
+      "mb": 2.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "edits/yesil-gozluk/calisma/olcum-ffmpeg.log",
+      "mb": 1.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "araclar/ve/komutlar/__pycache__",
+      "mb": 1.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".venv/Lib/site-packages/_pytest/__pycache__",
+      "mb": 1.1,
+      "neden": "silinebilir"
+    }
+  ],
+  "VidShrink": [
+    {
+      "rel": "src/VidShrink.App/bin",
+      "mb": 1743.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/VidShrink.Tests/bin",
+      "mb": 1171.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.Shot/bin",
+      "mb": 1149.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "trash",
+      "mb": 457.7,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": ".calisma/hiper-e2/taban-kaynak/src/VidShrink.App/bin",
+      "mb": 206.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Setup/bin",
+      "mb": 143.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Launcher/bin",
+      "mb": 143.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.PresentBench/bin",
+      "mb": 125.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.SplashGen/bin",
+      "mb": 70.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.App/obj",
+      "mb": 64.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/hiper-e2/taban-kaynak/src/VidShrink.App/obj",
+      "mb": 37.8,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/VidShrink.Tests/obj",
+      "mb": 12.7,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Launcher/obj",
+      "mb": 11.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/hiper-e2/taban-kaynak/trash",
+      "mb": 8.5,
+      "neden": "trash (senin kararın)"
+    },
+    {
+      "rel": "tools/VidShrink.Bench/bin",
+      "mb": 3.9,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Cli/bin",
+      "mb": 3.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.Ab/bin",
+      "mb": 3.6,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Core/obj",
+      "mb": 3.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Ffmpeg/bin",
+      "mb": 3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/kaydedici-yerlesim/bin",
+      "mb": 2.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.SahteUygulama/bin",
+      "mb": 2.5,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Core/bin",
+      "mb": 2.3,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/gosteri/bin",
+      "mb": 1.4,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Ffmpeg/obj",
+      "mb": 1.2,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tests/VidShrink.Tests/TestResults",
+      "mb": 1.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "src/VidShrink.Setup/obj",
+      "mb": 1.1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/VidShrink.Bench/obj",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/hiper-e2/taban-kaynak/src/VidShrink.Ffmpeg/bin",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": "tools/sahne-butcesi/bin",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/f096da66213940f7b1af56084431d2aa/vidshrink.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/733f9675cc4647e0ad867c96b106acfb/vidshrink.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/f096da66213940f7b1af56084431d2aa/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/ee521f8e414842b89fca00464c5dc919/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/e7ad204432cf4d0292b67a456521d8a3/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/e1470447130a462f9ed69b557ccb4827/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/da715d7bfdac4764879754c3df0d0248/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/d72222a9df8742a79518db70d3a6d087/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/d70998bd077f4bbdba40fd3252de3818/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/cc3ddc764c06410fa58680a28977c073/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/c5d0daf44a7149b1a9071b674e7016ff/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/b60641210db74b58a6a8db922be956c6/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/a6f50219dad846c8be075f3c240728e6/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/a0a38c9bf48846ab8e97bbfd64b5f044/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/944419bebb7542f385c1d9dffd7e355b/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/86b9f318f0bf443e85aefdd5d7d65f42/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/7efefb42017e4c7f86a96688622d067e/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/79775ef1174d47e2af3d1e0d4c6ca3de/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/7974163c61cc44a8bd2068806f5ee480/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/733f9675cc4647e0ad867c96b106acfb/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/6c3c6d1e1c99495590d990dab25990a3/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/6ade326ea3094de18f01b2514d5af83c/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/4fad43c0b50a4b75a8458e49085c5825/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/49bcfc766d694a6793e491ff6c8a8005/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/38427eeac4514727b4ce8201a77badff/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/35f82805ae484450910c865bc71f56af/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/2be570aafd004d36bed8c077ebc177db/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/0d740cac7bef4651865934daeae3c625/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/098986524abc412688e5b1f5a0f049b9/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/0296c64ca5dc4b43b3d38c0d93fc9723/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    },
+    {
+      "rel": ".calisma/test-ciktilari/tani-gunlugu/0096bec69121493db1f5a93eb5aebd10/vidshrink.1.log",
+      "mb": 1,
+      "neden": "silinebilir"
+    }
+  ]
+}

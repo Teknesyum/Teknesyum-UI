@@ -58,3 +58,7 @@ Her sürümün ölçütü aynı: `npm test` yeşil, üç kabukta (web, Avalonia,
 
 1. Cam malzeme: Windows'ta Mica, macOS'ta vibrancy, Linux'ta düz yarı saydam mı?
 2. Rust hedefi 0.44.0'da mı başlasın, öne mı alınsın?
+
+## Core ile Anlaşma
+
+- Portable proje türü ve ui-duzeni metni yapıldı (Unreleased). Core 0.44.0 Rust/GPUI hedefi çıkınca `scaffold.js` hedef adını bekliyor; ad Rust hedefi eklenirken `docs/olaylar` altına yazılıp bildirilecek.

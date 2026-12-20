@@ -341,6 +341,8 @@ function fixTable(modules) {
   return out;
 }
 
+const PORTABLE_SKIP = /^(guncelleme\/|kabuk\/ustcubuk-sirasi$)/;
+
 function accepts(rule, ext) {
   if (!Array.isArray(rule.exts) || !rule.exts.length) return true;
   return rule.exts.includes(ext);
@@ -503,6 +505,7 @@ const HELP = [
   '',
   'Exit: 0 clean · 1 findings · 2 not configured or off · 3 internal error',
   'Config: <root>/.claude/teknesyum-ui.json, then ~/.claude/teknesyum-ui.json',
+  'Type:   "tur": "portable" in the project config skips the update, version, scale and language slots (guncelleme/*, kabuk/ustcubuk-sirasi)',
   'Ignore: config "ignore": [{ rule, file, line?, reason }] — reason is required',
   'Rules: ui/scripts/rules/*.js — see docs/RULE-API.md',
 ].join('\n');
@@ -573,8 +576,9 @@ function main(argv) {
   const broken = new Map();
   const pickSet = chosen(root, picked);
   const ctx = buildContext(root, config.merged, notes, pickSet);
+  const portable = config.merged && config.merged.tur === 'portable';
   const findings = runScan(ctx, modules, broken).filter(
-    (f) => !pickSet || (f.file && pickSet.has(path.resolve(root, f.file)))
+    (f) => (!pickSet || (f.file && pickSet.has(path.resolve(root, f.file)))) && !(portable && PORTABLE_SKIP.test(f.rule))
   );
   const ignored = markIgnored(findings, ignoreRules(config.merged));
   const live = findings.filter((f) => !f.ignored);

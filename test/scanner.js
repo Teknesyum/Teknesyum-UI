@@ -514,6 +514,23 @@ function signatureText() {
   L.ok('an app title piece, a code path and the generated labels are left alone', !at.includes('src/locale/tr.json:3') && !at.some((a) => /Yol\.cs|teknesyum-ui\//.test(a)), at.join(','));
 }
 
+function portableTur() {
+  const bul = (cfg) => {
+    const root = L.tmp('tkui-portable-');
+    L.write(path.join(root, 'Pencere.axaml'), fs.readFileSync(path.join(L.FIXTURES, 'guncelleme', 'surum-yok', 'bad', 'Pencere.axaml'), 'utf8'));
+    L.write(path.join(root, '.claude', 'teknesyum-ui.json'), JSON.stringify(Object.assign({}, CONFIG, cfg), null, 2));
+    try {
+      return JSON.parse(L.node(L.SCAN, [root, '--json'], { env: L.cleanEnv() }).stdout).map((x) => x.rule);
+    } catch {
+      return null;
+    }
+  };
+  const normal = bul({});
+  const tasinabilir = bul({ tur: 'portable' });
+  L.ok('a normal project is told it has no version button', Array.isArray(normal) && normal.includes('guncelleme/surum-yok'), JSON.stringify(normal));
+  L.ok('a portable project is not asked for the version button', Array.isArray(tasinabilir) && !tasinabilir.some((r) => /^guncelleme\//.test(r)), JSON.stringify(tasinabilir));
+}
+
 module.exports = function scanner() {
   signatureText();
   tokenizeColour();
@@ -525,6 +542,7 @@ module.exports = function scanner() {
   jsonShape(dirty);
   brokenModuleSurvives(dirty);
   ignorePath();
+  portableTur();
   onlyFiles();
   filesSeeProjectStyles();
   denetimKaydi();

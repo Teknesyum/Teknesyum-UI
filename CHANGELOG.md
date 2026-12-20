@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Project type `"tur": "portable"` in `.claude/teknesyum-ui.json`: the scanner skips `guncelleme/*` and `kabuk/ustcubuk-sirasi` for USB-portable apps with no installer or update channel. Test in `test/scanner.js`. The shelf book `ui-duzeni` now documents the portable type, system colours inside `@media print`, the optional scale on one-screen layouts and the OS-drawn select popup exemption.
+
 ## [0.40.0] - 2026-12-18
 
 ### Added

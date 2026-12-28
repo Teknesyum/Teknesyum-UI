@@ -30,6 +30,7 @@
     <Compile Include="@(SablonCs->'%(Cikti)')" />
     <Page Include="$(SablonCikti)ham/Theme.xaml" Link="Tema/Theme.xaml" />
     <Page Include="$(KokDizin)ui/skills/teknesyum-ui/assets/States.xaml" Link="Tema/States.xaml" />
+    <Page Include="$(KokDizin)ui/skills/teknesyum-ui/assets/Forms.xaml" Link="Tema/Forms.xaml" />
     <EmbeddedResource Include="$(Sablonlar)temalar/react/themes.json" LogicalName="themes.json" />
   </ItemGroup>
 

@@ -62,3 +62,4 @@ Her sürümün ölçütü aynı: `npm test` yeşil, üç kabukta (web, Avalonia,
 ## Core ile Anlaşma
 
 - Portable proje türü ve ui-duzeni metni yapıldı (Unreleased). Core 0.44.0 Rust/GPUI hedefi çıkınca `scaffold.js` hedef adını bekliyor; ad Rust hedefi eklenirken `docs/olaylar` altına yazılıp bildirilecek.
+- 0.41.0 numarasını tema paketi ve `rust` hedefi aldı ([plan](plan-0.41.0.md)). Yukarıdaki 0.41–0.43 işleri birer sürüm kayar. Hedef adı `rust`: `setup.js --targets rust` ve `scaffold.js hareket --rust`. Pencere şablonu ve `.rs` tarayıcı kuralları hâlâ açık.

@@ -25,6 +25,7 @@ const SUITES = [
   ['rafkitap', require('./rafkitap')],
   ['esle', require('./esle')],
   ['yay', require('./yay')],
+  ['temapaket', require('./temapaket')],
 ];
 
 function main() {

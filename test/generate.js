@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const L = require('./lib');
 
-const OUTPUTS = ['theme.css', 'Theme.xaml', 'Theme.axaml', 'Palette.cs'];
+const OUTPUTS = ['theme.css', 'Theme.xaml', 'Theme.axaml', 'Palette.cs', 'tema.rs'];
 const HEX = /#[0-9a-fA-F]{3,8}\b/g;
 
 function tokenColours(value, out) {
@@ -68,8 +68,8 @@ module.exports = function generate() {
   L.ok('generate.js exits 0', r.status === 0, r.stderr || r.stdout);
 
   const written = fs.readdirSync(out).sort();
-  L.ok('generate.js writes the theme files and both label files', written.length === 6 && written.includes('labels.tr.json') && written.includes('labels.en.json'), written.join(' '));
-  L.ok('generate.js writes the expected four names', OUTPUTS.every((n) => written.includes(n)), written.join(' '));
+  L.ok('generate.js writes the theme files and both label files', written.length === 7 && written.includes('labels.tr.json') && written.includes('labels.en.json'), written.join(' '));
+  L.ok('generate.js writes the expected five names', OUTPUTS.every((n) => written.includes(n)), written.join(' '));
 
   const palette = tokenColours(L.readJson(tokensFile));
   L.ok('the token file carries a palette', palette.size > 0, palette.size + ' colours');

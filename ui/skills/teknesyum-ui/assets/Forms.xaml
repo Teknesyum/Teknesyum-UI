@@ -2,10 +2,8 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
 
-  <StaticResource x:Key="TkInputMinHeight" ResourceKey="InputHeight"/>
-
   <Style x:Key="TkTextBox" TargetType="TextBox">
-    <Setter Property="MinHeight" Value="{StaticResource TkInputMinHeight}"/>
+    <Setter Property="MinHeight" Value="{StaticResource InputHeight}"/>
     <Setter Property="Padding" Value="12"/>
     <Setter Property="FontFamily" Value="{StaticResource FontSans}"/>
     <Setter Property="FontSize" Value="{StaticResource FontSize2}"/>

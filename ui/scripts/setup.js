@@ -10,7 +10,7 @@ const K = require('./kontrast');
 
 const argv = process.argv.slice(2);
 const VERSION = '1.1.0';
-const TARGETS = ['css', 'react', 'wpf', 'avalonia', 'winforms'];
+const TARGETS = ['css', 'react', 'wpf', 'avalonia', 'winforms', 'rust'];
 
 const ARTIFACTS = {
   css: ['theme.css', 'a11y.css', 'forms.css', 'states.css'],
@@ -18,6 +18,7 @@ const ARTIFACTS = {
   wpf: ['Theme.xaml', 'States.xaml', 'Forms.xaml', 'Signature.xaml'],
   avalonia: ['Theme.axaml', 'Signature.axaml'],
   winforms: ['Palette.cs'],
+  rust: ['tema.rs'],
 };
 for (const t of Object.keys(ARTIFACTS)) ARTIFACTS[t].push('labels.tr.json', 'labels.en.json');
 
@@ -33,6 +34,7 @@ const SKIP_PROJECT_DIR = /^(\.|node_modules$|bin$|obj$|teknesyum-ui$|trash$)/;
 
 const SAMPLES = {
   'Signature.axaml': 'Signature.axaml.example',
+  'Signature.xaml': 'Signature.xaml.example',
 };
 
 function flag(name) {
@@ -426,13 +428,25 @@ function pointFontSans(themeFile, target, assembly) {
   } catch {
     return false;
   }
+  const son = fontSansText(text, target, assembly);
+  if (son === null) return false;
+  fs.writeFileSync(themeFile, son, 'utf8');
+  return true;
+}
+
+function fontSansText(text, target, assembly) {
   const re = /(<FontFamily x:Key="FontSans">)([^<]*)(<\/FontFamily>)/;
   const m = re.exec(text);
-  if (!m) return false;
+  if (!m) return null;
   const chain = m[2].split(',').map((x) => x.trim()).filter(Boolean);
-  if (chain[0] !== FONT_FAMILY) return false;
-  fs.writeFileSync(themeFile, text.replace(re, (all, a, v, b) => a + fontUri(target, assembly, chain) + b), 'utf8');
-  return true;
+  if (chain[0] !== FONT_FAMILY) return null;
+  return text.replace(re, (all, a, v, b) => a + fontUri(target, assembly, chain) + b);
+}
+
+function gomuluYazi(root, target) {
+  const app = appProject(root, target);
+  if (!app || !app.held) return (text) => text;
+  return (text) => fontSansText(text, target, app.assembly) || text;
 }
 
 function addFontResource(app, target) {
@@ -664,6 +678,10 @@ function apply(answers) {
   cfg.installedAt = cfg.installedAt || new Date().toISOString();
   write(configFile(root), cfg);
 
+  const P = require('./temapaket');
+  const paket = P.paketle(root, cfg.targets);
+  if (paket) lines.push(...P.ozet(paket).map((x) => '  themes   ' + x));
+
   let esles = '';
   if (template === 'benim') {
     const farklar = require('./esle').denetle({ proje: root, artifacts: ARTIFACTS });
@@ -823,5 +841,5 @@ function main() {
   }
 }
 
+module.exports = { inspect, apply, status, benim, measureOnPairs, gomuluYazi, QUESTIONS, TARGETS, ARTIFACTS };
 if (require.main === module) main();
-module.exports = { inspect, apply, status, benim, QUESTIONS, TARGETS, ARTIFACTS };

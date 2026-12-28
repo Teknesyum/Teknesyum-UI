@@ -14,6 +14,7 @@
   <SolidColorBrush x:Key="Renk3"     Color="#FF9455EA"/>
   <SolidColorBrush x:Key="Success"     Color="#FF4ADE80"/>
   <SolidColorBrush x:Key="Surface"     Color="#F5101115"/>
+  <SolidColorBrush x:Key="SurfaceSolid" Color="#FF101115"/>
   <SolidColorBrush x:Key="AppBg"       Color="#FF0A0B0E"/>
 
   <!-- Window background: derived.bg-gradient (type gradient, angle 160). The
@@ -185,6 +186,16 @@
   <sys:Double x:Key="Space3">12</sys:Double>
   <sys:Double x:Key="Space4">16</sys:Double>
   <sys:Double x:Key="Space5">24</sys:Double>
+  <Thickness x:Key="Space1All">4</Thickness>
+  <Thickness x:Key="Space1Bottom">0,0,0,4</Thickness>
+  <Thickness x:Key="Space2All">8</Thickness>
+  <Thickness x:Key="Space2Bottom">0,0,0,8</Thickness>
+  <Thickness x:Key="Space3All">12</Thickness>
+  <Thickness x:Key="Space3Bottom">0,0,0,12</Thickness>
+  <Thickness x:Key="Space4All">16</Thickness>
+  <Thickness x:Key="Space4Bottom">0,0,0,16</Thickness>
+  <Thickness x:Key="Space5All">24</Thickness>
+  <Thickness x:Key="Space5Bottom">0,0,0,24</Thickness>
   <Thickness x:Key="PanelPadding">24</Thickness>
   <Thickness x:Key="InputPadding">12,0</Thickness>
   <sys:Double x:Key="SectionGap">24</sys:Double>

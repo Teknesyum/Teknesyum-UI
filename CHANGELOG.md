@@ -5,9 +5,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.41.0] - 2026-12-29
+
 ### Added
 
+- Runtime themes for projects: `setup.js --apply` (or `temapaket.js --project <dir>`) scans `theme/<id>.tokens.json`, fills missing fields from the project's base tokens and writes themes an open window can switch between. Calls: `temaSec(id)` (css, react), `Teknesyum.Theme.Tema.Sec(id)` (wpf, avalonia), `tema_sec(id, cx)` (rust). The list of themes is `teknesyum-ui/temalar/liste.json`. One invalid theme stops the run before anything is written; text below 7:1 on either end of the window gradient is a warning.
+- `rust` target in `setup.js`: `tema.rs` constants, plus `temalar.rs` with values read at run time through a GPUI global.
+- `scaffold.js hareket --rust`: the interruptible spring helper as `yay.rs`.
+- WPF and Avalonia theme keys `SurfaceSolid`, `Space1All`..`Space5All` and `Space1Bottom`..`Space5Bottom`.
 - Project type `"tur": "portable"` in `.claude/teknesyum-ui.json`: the scanner skips `guncelleme/*` and `kabuk/ustcubuk-sirasi` for USB-portable apps with no installer or update channel. Test in `test/scanner.js`. The shelf book `ui-duzeni` now documents the portable type, system colours inside `@media print`, the optional scale on one-screen layouts and the OS-drawn select popup exemption.
+
+### Fixed
+
+- The Rust output reads `duration.*.ms` like CSS and XAML; a changed duration token used to stay at 160/240/360 there.
+- `Forms.xaml` compiles (it stopped a WPF build with `MC1000`), and the WPF signature ships as `Signature.xaml.example`, because the project glob compiled it without its code-behind (`MC6024`). `test/wpf` now loads `Forms.xaml`.
 
 ## [0.40.0] - 2026-12-18
 

@@ -18,7 +18,7 @@ public static class Program
         Directory.CreateDirectory(cikti);
 
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        foreach (var ad in new[] { "Theme", "States" })
+        foreach (var ad in new[] { "Theme", "States", "Forms" })
             app.Resources.MergedDictionaries.Add((ResourceDictionary)Application.LoadComponent(new Uri("/WpfSinama;component/Tema/" + ad + ".xaml", UriKind.Relative)));
 
         var birincil = new Button { Content = "Güncelle", Style = (Style)app.FindResource("PrimaryButton"), HorizontalAlignment = HorizontalAlignment.Left };

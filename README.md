@@ -52,8 +52,10 @@ one. What it does not do is keep ten projects on the same layout for months. Thi
   its token.
 - **Readability score.** Every text/fill pair the standard uses, scored 0–100 and weighted by
   how often it appears, so a colour change shows what it costs before it ships.
-- **Generators for five targets.** `css`, `react`, `wpf`, `avalonia`, `winforms` — one token
-  source, five theme files.
+- **Generators for six targets.** `css`, `react`, `wpf`, `avalonia`, `winforms`, `rust` — one
+  token source, six theme files.
+- **Themes an open window can switch.** Drop `theme/<id>.tokens.json` files into the project;
+  `setup.js --apply` packs them for web, WPF, Avalonia and Rust (GPUI) with one select call.
 - **Templates.** A USB installer, a title bar, an update surface and a headless contrast test,
   each carrying a signature line the scanner looks for.
 

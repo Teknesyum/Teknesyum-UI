@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const L = require('./lib');
 
-const TARGETS = ['css', 'wpf', 'avalonia', 'winforms', 'react'];
+const TARGETS = ['css', 'wpf', 'avalonia', 'winforms', 'react', 'rust'];
 const TURKISH_KEYS = ['kapali', 'palet', 'tipografi', 'imza', 'ekNot'];
 
 function setup(root, args) {
@@ -41,6 +41,9 @@ function applyNeon() {
 
   const av = path.join(root, 'teknesyum-ui', 'avalonia');
   L.ok('the Avalonia signature ships as an example, outside the compiled axaml glob', fs.existsSync(path.join(av, 'Signature.axaml.example')) && !fs.existsSync(path.join(av, 'Signature.axaml')));
+
+  const wpf = path.join(root, 'teknesyum-ui', 'wpf');
+  L.ok('the WPF signature ships as an example, outside the compiled xaml glob', fs.existsSync(path.join(wpf, 'Signature.xaml.example')) && !fs.existsSync(path.join(wpf, 'Signature.xaml')));
 
   L.ok('theme.tokens.json is written',fs.existsSync(path.join(root, 'teknesyum-ui', 'theme.tokens.json')));
 

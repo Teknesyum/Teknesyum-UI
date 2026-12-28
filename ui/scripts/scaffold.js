@@ -59,8 +59,8 @@ const HELP = [
   '                          SorunRozeti); need the namespace, e.g. desenler Runly --wpf (default: the web files)',
   '  hareket                 the spring helper into teknesyum-ui/hareket: a value that follows its target and, when the',
   '                          target changes mid-flight, turns around at its current speed instead of restarting (yay.ts)',
-  '      --avalonia | --wpf  the same spring as Yay and YayAyarlari, tokens read from SpringControl, SpringMove and',
-  '                          SpringMoveDamping; need the namespace, e.g. hareket Runly --wpf (default: yay.ts)',
+  '      --avalonia | --wpf | --rust  the same spring as Yay and YayAyarlari, tokens read from SpringControl, SpringMove and',
+  '                          SpringMoveDamping; need the namespace for C#, e.g. hareket Runly --wpf (default: yay.ts)',
   '  ilerleme                progress bar into teknesyum-ui/ilerleme (React ProgressBar)',
   '      --electron          also main-process work.ts (ranged percent) and fstree.ts (async pooled copy/remove)',
   '      --tauri             also setup.rs (hidden launch)',
@@ -498,6 +498,13 @@ const TARGETS = {
     return kabuk ? avaloniaShell(root, 'desenler', name, kabuk) : copies(root, 'desenler', ['desenler.css', 'desenler.ts']);
   },
   hareket: (root, args, name) => {
+    if (args.includes('--rust')) {
+      const outDir = flag(args, 'out');
+      const target = outDir ? path.resolve(root, outDir, 'yay.rs') : path.join(root, 'teknesyum-ui', 'hareket', 'yay.rs');
+      const plan = [{ to: target, text: template('hareket/rust/yay.rs') }];
+      plan.note = '  let mut y = Yay::new(YayAyarlari::HAREKET, 0.0); y.hedef_ver(target); y.ilerle(dt_sn);';
+      return plan;
+    }
     const kabuk = args.includes('--wpf') ? 'wpf' : args.includes('--avalonia') ? 'avalonia' : null;
     if (kabuk) {
       const plan = avaloniaShell(root, 'hareket', name, kabuk);

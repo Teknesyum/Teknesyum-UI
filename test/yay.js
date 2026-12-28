@@ -116,6 +116,11 @@ module.exports = function yay() {
     }
     return Math.abs(d.x - 1) < 1e-3;
   })());
+  const fs = require('fs');
+  const tmp = L.tmp('tkui-yay-rust-');
+  const sr = L.node(path.join(L.UI, 'scripts', 'scaffold.js'), ['hareket', '--rust', '--project', tmp], { env: L.cleanEnv() });
+  const rustYay = path.join(tmp, 'teknesyum-ui', 'hareket', 'yay.rs');
+  L.ok('scaffold.js hareket --rust writes yay.rs', sr.status === 0 && fs.existsSync(rustYay), sr.stderr || sr.stdout);
 };
 
 if (require.main === module) {
